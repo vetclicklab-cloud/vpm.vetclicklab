@@ -2,7 +2,7 @@ import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./e2e",
-  testMatch: "jayne-deployment-gaps.spec.ts",
+  testMatch: "clinic-workflow-gaps.spec.ts",
   workers: 1,
   timeout: 90_000,
   use: {
@@ -16,6 +16,6 @@ export default defineConfig({
   ],
   reporter: [
     ["list"],
-    ["html", { outputFolder: "outputs/jayne-gaps/playwright-report", open: "never" }],
+    ["html", { outputFolder: "outputs/clinic-workflow-gaps/playwright-report", open: "never" }],
   ],
 });

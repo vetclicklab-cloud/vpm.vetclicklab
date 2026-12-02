@@ -182,9 +182,7 @@ the gate evaluates it only in a newly created or redeployed build.
 5. Clear or rotate the value so the approval cannot apply to a later commit.
 
 The GitHub `Production` environment must have an independent required reviewer
-before this is treated as two-person approval. See
-[`repository-governance.md`](repository-governance.md) for the target promotion
-model.
+before this is treated as two-person approval.
 
 ### NEXTAUTH_SECRET strength and rotation
 
@@ -864,7 +862,7 @@ Create the VetClickLab event destination at
 - `customer.subscription.created`, `customer.subscription.updated`, and `customer.subscription.deleted`
 - `invoice.payment_succeeded` and `invoice.payment_failed`
 
-Keep the the original account subscription destination and all original env values intact.
+Keep the original account subscription destination and all original env values intact.
 Each handler verifies its own secret and scopes every clinic lookup/update to
 that account. Replayed events retain the existing event-ledger idempotency.
 Checkout resumes, portal cancellation, quantity sync, and usage meters resolve
@@ -875,7 +873,7 @@ Before promotion, verify the new-account flow in a sandbox: cancellation keeps
 the account without a running trial; retry offers the full 14 days; signed
 completion grants access and records payment-method evidence; portal cancels
 that subscription; a mismatched-account webhook changes no other clinic.
-Verify an existing the original account clinic can still open its original billing portal.
+Verify an existing original-account clinic can still open its original billing portal.
 Publish the matching marketing-site trial terms with this release. Reverting
 `STRIPE_OPENVPM_ACCOUNT_ID` stops new account assignments but must not remove
 VetClickLab credentials or its webhook while any clinics are assigned to it.

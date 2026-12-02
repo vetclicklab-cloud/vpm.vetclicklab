@@ -1,8 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./e2e",
-  outputDir: "outputs/jayne-hosted-followup/test-results",
-  testMatch: "jayne-hosted-followup.spec.ts",
+  outputDir: "outputs/clinic-followup-hosted/test-results",
+  testMatch: "clinic-followup-hosted.spec.ts",
   workers: 1,
   timeout: 120_000,
   use: {
@@ -21,7 +21,7 @@ export default defineConfig({
     ["list"],
     [
       "html",
-      { outputFolder: "outputs/jayne-hosted-followup/report", open: "never" },
+      { outputFolder: "outputs/clinic-followup-hosted/report", open: "never" },
     ],
   ],
 });
