@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("@openpims/db/client", () => ({ db: mocks.db }));
+vi.mock("@vetclicklab/db/client", () => ({ db: mocks.db }));
 vi.mock("@/lib/tenant-db", () => ({ withSystem: mocks.withSystem }));
 vi.mock("@/lib/growth/lead-alerts", () => ({
   notifyLeadHandRaise: mocks.notifyLeadHandRaise,

@@ -1,4 +1,4 @@
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import { dispatchWebhookEvent } from "@/lib/webhook-dispatcher";
 
 export type AppointmentCreatedWebhookSource =

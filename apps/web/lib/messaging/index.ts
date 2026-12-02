@@ -1,6 +1,6 @@
 import { and, eq, isNull } from "drizzle-orm";
-import { db } from "@openpims/db/client";
-import { locationMessaging, locations } from "@openpims/db";
+import { db } from "@vetclicklab/db/client";
+import { locationMessaging, locations } from "@vetclicklab/db";
 import { withSystem } from "@/lib/tenant-db";
 import { consoleProvider } from "./console";
 import { envValue, nonBlank } from "./env";

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
-import { db } from "@openpims/db/client";
-import type { Database } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   communications,
   practices,
@@ -9,7 +9,7 @@ import {
   smsDeliveryEvents,
   smsSendAttemptEvents,
   smsSendAttempts,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { withSystem } from "@/lib/tenant-db";
 
 export type SmsDeliveryProvider = "telnyx" | "twilio";

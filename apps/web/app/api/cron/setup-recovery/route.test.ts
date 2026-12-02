@@ -28,7 +28,7 @@ const mocks = vi.hoisted(() => ({
   ),
 }));
 
-vi.mock("@openpims/db/client", () => ({ db: { execute: mocks.execute } }));
+vi.mock("@vetclicklab/db/client", () => ({ db: { execute: mocks.execute } }));
 vi.mock("@/lib/tenant-db", () => ({
   withSystem: vi.fn(async (_db: unknown, fn: (tx: unknown) => unknown) =>
     fn({ execute: mocks.execute }),

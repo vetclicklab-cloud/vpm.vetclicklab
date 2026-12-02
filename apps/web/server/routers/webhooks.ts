@@ -3,8 +3,8 @@ import { eq, and, isNull, sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { TRPCError } from "@trpc/server";
 import { createRouter, protectedProcedure, requireRole } from "../trpc";
-import { practices, webhooks } from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+import { practices, webhooks } from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import { WEBHOOK_EVENTS } from "@/lib/webhook-events";
 import {
   WEBHOOK_URL_MAX_LENGTH,

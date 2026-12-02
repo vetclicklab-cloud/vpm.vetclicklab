@@ -1,7 +1,7 @@
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
-import { db } from "@openpims/db/client";
-import { messagingRegistrations, practices } from "@openpims/db";
+import { db } from "@vetclicklab/db/client";
+import { messagingRegistrations, practices } from "@vetclicklab/db";
 import { appBaseUrl } from "@/lib/app-url";
 import { withSystem } from "@/lib/tenant-db";
 

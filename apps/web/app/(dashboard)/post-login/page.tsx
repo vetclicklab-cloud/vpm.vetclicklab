@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { and, eq, isNull } from "drizzle-orm";
-import { practices, users } from "@openpims/db";
-import { db } from "@openpims/db/client";
+import { practices, users } from "@vetclicklab/db";
+import { db } from "@vetclicklab/db/client";
 import { authOptions } from "@/lib/auth";
 import { billingEnforced, hasHostedFullAccess } from "@/lib/billing/plans";
 import { hasPreviewAccess } from "@/lib/billing/preview";

@@ -8,8 +8,8 @@ import {
   problemList,
   treatmentPlans,
   treatmentPlanItems,
-} from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import {
   summarizePlanProgress,
   type PlanItemStatus,

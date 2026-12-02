@@ -19,7 +19,7 @@ import {
   validatePracticeFileRestoreTarget,
   validatePracticeExportRestore,
 } from "../export";
-import { patients } from "@openpims/db";
+import { patients } from "@vetclicklab/db";
 import {
   PRACTICE_BACKUP_JSON_MAX_BYTES,
   isPracticeBackupJsonSizeValid,

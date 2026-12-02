@@ -12,8 +12,8 @@ import {
   visitTreatmentPlanRevisions,
   visitTreatmentPlans,
   type VisitTreatmentPlanPresentationDecision,
-} from "@openpims/db";
-import { db, type Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import { db, type Database } from "@vetclicklab/db/client";
 import { appBaseUrl } from "@/lib/app-url";
 import { billingEnforced, hasHostedFullAccess } from "@/lib/billing/plans";
 import {

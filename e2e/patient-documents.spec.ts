@@ -7,7 +7,7 @@ import path from "node:path";
 // Run only against a fresh local server pointed at a disposable seeded DB.
 // PATIENT_DOCUMENTS_E2E=1 DATABASE_URL=... PATIENT_DOCUMENTS_E2E_DATABASE_URL=...
 // PLAYWRIGHT_BASE_URL=http://localhost:3501
-// PLAYWRIGHT_WEB_SERVER_COMMAND="pnpm --filter @openpims/web exec next dev -p 3501"
+// PLAYWRIGHT_WEB_SERVER_COMMAND="pnpm --filter @vetclicklab/web exec next dev -p 3501"
 // pnpm exec playwright test e2e/patient-documents.spec.ts --workers=1
 const enabled = process.env.PATIENT_DOCUMENTS_E2E === "1";
 const email = process.env.PATIENT_DOCUMENTS_E2E_EMAIL ?? "sarah.chen@neighborhoodvet.example.com";

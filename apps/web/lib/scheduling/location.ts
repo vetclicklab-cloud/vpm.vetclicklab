@@ -1,6 +1,6 @@
 import { and, desc, eq, isNull, sql } from "drizzle-orm";
-import type { Database } from "@openpims/db/client";
-import { locations, rooms, users } from "@openpims/db";
+import type { Database } from "@vetclicklab/db/client";
+import { locations, rooms, users } from "@vetclicklab/db";
 
 export type AppointmentLocationFailure = {
   ok: false;

@@ -1,13 +1,13 @@
 import { randomBytes, createHash } from "crypto";
 import { and, eq, gt, isNull, lt } from "drizzle-orm";
-import { db } from "@openpims/db/client";
-import type { Database } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   authTokens,
   portalSessions,
   sessions,
   verificationTokens,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { withSystem } from "@/lib/tenant-db";
 
 export type AuthTokenType = "email_verify" | "password_reset" | "invite";

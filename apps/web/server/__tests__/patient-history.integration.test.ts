@@ -6,7 +6,7 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { describe, expect, it } from "vitest";
 import * as schema from "../../../../packages/db/schema/index";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import { withTenant } from "@/lib/tenant-db";
 import {
   addFinalizedSoapAddendum,
@@ -42,8 +42,8 @@ describeWithPatientHistoryPostgres(
 
       try {
         for (const args of [
-          ["--filter", "@openpims/db", "db:migrate"],
-          ["--filter", "@openpims/db", "db:rls"],
+          ["--filter", "@vetclicklab/db", "db:migrate"],
+          ["--filter", "@vetclicklab/db", "db:rls"],
         ]) {
           execFileSync("pnpm", args, {
             cwd: repoRoot,

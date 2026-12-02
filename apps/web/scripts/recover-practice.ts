@@ -14,8 +14,8 @@ import {
   practices,
   smsProviderEvents,
   users,
-} from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import {
   restorePracticeData,
   practiceBackupContainsSealedConsentEvidence,
@@ -117,7 +117,7 @@ async function ownerDatabase(): Promise<Database> {
     );
   }
   process.env.DATABASE_URL = ownerUrl;
-  const { db } = await import("@openpims/db/client");
+  const { db } = await import("@vetclicklab/db/client");
   return db;
 }
 

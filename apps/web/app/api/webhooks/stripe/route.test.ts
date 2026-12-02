@@ -65,7 +65,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: mocks.db,
 }));
 
@@ -94,7 +94,7 @@ vi.mock("@/lib/billing/client-receipts", () => ({
 }));
 
 const { POST } = await import("./route");
-const { auditLog, payments } = await import("@openpims/db");
+const { auditLog, payments } = await import("@vetclicklab/db");
 const { STRIPE_WEBHOOK_BODY_MAX_BYTES } = await import(
   "@/lib/stripe-webhook-limits"
 );

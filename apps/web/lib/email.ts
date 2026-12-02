@@ -15,7 +15,7 @@ import {
   renderNpsSurveyEmail,
   type AdoptionTip,
   type TrialUsage,
-} from "@openpims/email";
+} from "@vetclicklab/email";
 import {
   createEmailPreferenceLinks,
   emailPreferenceRecipientHash,
@@ -732,7 +732,7 @@ export async function sendStaffInviteEmail(data: {
 }
 
 // ---------------------------------------------------------------------------
-// Lifecycle emails (branded via @openpims/email — React Email)
+// Lifecycle emails (branded via @vetclicklab/email — React Email)
 // ---------------------------------------------------------------------------
 
 /** Welcome email sent when a practice signs up (hosted trial). */

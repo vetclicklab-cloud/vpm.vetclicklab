@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   addFinalizedSoapAddendum,
   createFinalizedAppointmentSoapNote,

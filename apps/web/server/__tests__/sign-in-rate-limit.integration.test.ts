@@ -105,7 +105,7 @@ integration("Sign-in rate limiting PostgreSQL contract", () => {
     browser?: Browser;
   }) {
     const { authRouter } = await import("../routers/auth");
-    const { db } = await import("@openpims/db/client");
+    const { db } = await import("@vetclicklab/db/client");
     const { knownDeviceCookieFromHeader } = await import("@/lib/known-device");
     return authRouter.createCaller({
       db,
@@ -167,7 +167,7 @@ integration("Sign-in rate limiting PostgreSQL contract", () => {
     admin = postgres(adminUrl, { max: 1 });
     await admin.unsafe(`create database "${databaseName}"`);
     for (const command of ["db:migrate", "db:rls"]) {
-      execFileSync("pnpm", ["--filter", "@openpims/db", command], {
+      execFileSync("pnpm", ["--filter", "@vetclicklab/db", command], {
         cwd: resolve(process.cwd(), "../.."),
         env: { ...process.env, DATABASE_URL: ownerUrl.toString() },
         stdio: "pipe",
@@ -202,7 +202,7 @@ integration("Sign-in rate limiting PostgreSQL contract", () => {
   afterAll(async () => {
     process.env = originalEnv;
     vi.useRealTimers();
-    const { db } = await import("@openpims/db/client");
+    const { db } = await import("@vetclicklab/db/client");
     await (db as unknown as { $client?: { end(): Promise<void> } }).$client
       ?.end()
       .catch(() => undefined);
@@ -750,7 +750,7 @@ integration("Sign-in rate limiting PostgreSQL contract", () => {
     ).resolves.toMatch(/^Too many sign-in attempts/);
 
     const { appRouter } = await import("../routers/_app");
-    const { db } = await import("@openpims/db/client");
+    const { db } = await import("@vetclicklab/db/client");
     const session = (role: string) => ({
       user: {
         id: adminUser!.id,

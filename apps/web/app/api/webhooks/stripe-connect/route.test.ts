@@ -60,7 +60,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: mocks.db,
 }));
 
@@ -89,7 +89,7 @@ vi.mock("@/lib/billing/client-receipts", () => ({
 }));
 
 const { POST } = await import("./route");
-const { auditLog } = await import("@openpims/db");
+const { auditLog } = await import("@vetclicklab/db");
 vi.spyOn(console, "error").mockImplementation(() => {});
 const APPOINTMENT_ID = "00000000-0000-0000-0000-0000000000ab";
 const CLOSEOUT_ID = "00000000-0000-0000-0000-0000000000ac";

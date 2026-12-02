@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
   loadClinicPilotQueue: vi.fn(async () => []),
 }));
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: mocks.db,
 }));
 

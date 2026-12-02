@@ -1,6 +1,6 @@
 import { and, desc, eq, inArray, isNull, lte, type SQL } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   clients,
   invoiceItems,
@@ -9,7 +9,7 @@ import {
   practices,
   wellnessEnrollments,
   wellnessPlans,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { centsToMoney, moneyToCents } from "@/lib/billing/invoice-balance";
 import {
   calculateInvoiceTaxTotals,

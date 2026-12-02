@@ -63,7 +63,7 @@ vi.mock("@/lib/auth", () => ({
   authOptions: {},
 }));
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: {},
 }));
 

@@ -2,7 +2,7 @@ import { z } from "zod";
 import { eq, and, isNull, gte, lte, lt, inArray, or, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { createRouter, protectedProcedure, requireRole } from "../trpc";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   appointments,
   patients,
@@ -17,7 +17,7 @@ import {
   locations,
   rooms,
   emailSuppressions,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import {
   sendAppointmentReminder,
   sendInvoiceEmail,

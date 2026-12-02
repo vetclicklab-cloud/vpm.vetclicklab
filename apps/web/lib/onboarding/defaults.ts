@@ -1,4 +1,4 @@
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import { and, eq, isNull } from "drizzle-orm";
 import {
   appointmentTypes,
@@ -15,7 +15,7 @@ import {
   invoiceItems,
   communications,
   products,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { centsToMoney, moneyToCents } from "@/lib/billing/invoice-balance";
 import { calculateInvoiceTaxTotals } from "@/lib/billing/invoice-tax";
 import { finalizedSoapInsertValues } from "@/lib/records/soap-lifecycle";

@@ -20,7 +20,7 @@ import {
   practices,
   products,
   services,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { createRouter, protectedProcedure } from "../trpc";
 
 const sectionInput = z.enum([

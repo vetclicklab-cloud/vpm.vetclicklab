@@ -2,7 +2,7 @@ import { z } from "zod";
 import { and, eq, isNull } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { createRouter, protectedProcedure, requireRole } from "../trpc";
-import { practices } from "@openpims/db";
+import { practices } from "@vetclicklab/db";
 import {
   createSubscriptionCheckoutSession,
   createBillingPortalSession,

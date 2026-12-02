@@ -89,7 +89,7 @@ vi.mock("@/lib/api-auth", () => ({
     scopes.includes("*") || scopes.includes(required),
 }));
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: {},
 }));
 

@@ -7,7 +7,7 @@ const {
 const nextConfig = {
   output: "standalone",
   poweredByHeader: false,
-  transpilePackages: ["@openpims/api", "@openpims/db", "@openpims/email"],
+  transpilePackages: ["@vetclicklab/api", "@vetclicklab/db", "@vetclicklab/email"],
   async headers() {
     return [
       {

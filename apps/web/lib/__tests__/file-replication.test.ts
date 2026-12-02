@@ -97,7 +97,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("@openpims/db/client", () => ({ db: {} }));
+vi.mock("@vetclicklab/db/client", () => ({ db: {} }));
 vi.mock("@/lib/alerts", () => ({ alertOps: mocks.alertOps }));
 vi.mock("@/lib/s3", () => ({
   FILE_REPLICA_TARGET: "independent-v1",

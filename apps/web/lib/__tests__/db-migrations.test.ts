@@ -125,13 +125,13 @@ describe("committed Drizzle migrations", () => {
       ci.indexOf("\n  rls:"),
     );
 
-    expect(ci).toContain("pnpm --filter @openpims/db db:migrate");
+    expect(ci).toContain("pnpm --filter @vetclicklab/db db:migrate");
     expect(ci).not.toContain("drizzle-kit push --force");
     expect(ci).toContain(
       "lib/__tests__/baseline-postconditions.integration.test.ts",
     );
     expect(ci).toContain('BASELINE_POSTCONDITION_DB_INTEGRATION: "1"');
-    expect(ci).toContain("pnpm --filter @openpims/db db:consent-evidence:test");
+    expect(ci).toContain("pnpm --filter @vetclicklab/db db:consent-evidence:test");
     expect(migrationIntegrityJob).toContain("timeout-minutes: 15");
     expect(migrationIntegrityJob).toContain("persist-credentials: false");
     expect(migrationIntegrityJob).toContain(

@@ -1,6 +1,6 @@
 import { and, eq, isNull } from "drizzle-orm";
-import { files, historicalDocuments, practices, users } from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+import { files, historicalDocuments, practices, users } from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import {
   finalizeManagedUploadManifest,
   markManagedUploadCorrupt,

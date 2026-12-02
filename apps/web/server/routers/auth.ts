@@ -3,8 +3,8 @@ import { hash } from "bcryptjs";
 import { and, eq, isNull } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { createRouter, publicProcedure, protectedProcedure } from "../trpc";
-import { users, practices, locations } from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+import { users, practices, locations } from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import { rateLimit } from "@/lib/rate-limit";
 import {
   clearLoginAccountLock,

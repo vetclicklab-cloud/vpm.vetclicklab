@@ -76,7 +76,7 @@ vi.mock("resend", () => ({
   Resend: mocks.Resend,
 }));
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: mocks.db,
 }));
 

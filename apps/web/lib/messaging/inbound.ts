@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { and, desc, eq, isNull, or, sql, type SQL } from "drizzle-orm";
-import { db, type Database } from "@openpims/db/client";
+import { db, type Database } from "@vetclicklab/db/client";
 import {
   clients,
   communications,
@@ -9,7 +9,7 @@ import {
   practices,
   smsConsentEvents,
   smsSuppressions,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { latestAssignedToForClient } from "@/lib/communications/assignment";
 import { lockPracticeForExternalSideEffects } from "@/lib/recovery-hold";
 import { withSystem } from "@/lib/tenant-db";

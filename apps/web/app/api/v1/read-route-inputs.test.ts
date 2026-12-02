@@ -26,7 +26,7 @@ vi.mock("@/lib/api-auth", () => ({
   authenticateApiKey: mocks.authenticateApiKey,
 }));
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: mocks.db,
 }));
 

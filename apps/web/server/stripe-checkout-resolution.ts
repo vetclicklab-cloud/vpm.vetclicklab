@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { auditLog } from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+import { auditLog } from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import { refundInvalidStripeCheckoutPayment } from "@/lib/stripe";
 
 export type StripeCheckoutResolution = Awaited<

@@ -33,8 +33,8 @@ import {
   visitCloseouts,
   bookingPages,
   authTokens,
-} from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import { regionDefaults } from "@/lib/locale/format";
 import {
   CLINIC_REGION_CODES,

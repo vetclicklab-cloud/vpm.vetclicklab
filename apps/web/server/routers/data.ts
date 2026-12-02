@@ -15,8 +15,8 @@ import {
   soapNotes,
   careReminders,
   services,
-} from "@openpims/db";
-import { db as rootDb, type Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import { db as rootDb, type Database } from "@vetclicklab/db/client";
 import {
   type ClientImportRecord,
   type PatientImportRecord,

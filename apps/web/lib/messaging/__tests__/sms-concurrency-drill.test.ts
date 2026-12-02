@@ -37,11 +37,11 @@ describe("provider-free SMS concurrency drill wiring", () => {
       ci.indexOf("Execute appointment reminder policy SQL"),
     );
     expect(resolutionContractIndex).toBeGreaterThan(
-      ci.indexOf("pnpm --filter @openpims/db db:rls"),
+      ci.indexOf("pnpm --filter @vetclicklab/db db:rls"),
     );
     expect(concurrencyDrillIndex).toBeGreaterThan(resolutionContractIndex);
     expect(ci).toContain(
-      "pnpm --filter @openpims/db db:sms-provider-resolutions:test",
+      "pnpm --filter @vetclicklab/db db:sms-provider-resolutions:test",
     );
     expect(step).toContain('SMS_CONCURRENCY_DB_INTEGRATION: "1"');
     expect(step).toContain('MESSAGING_PROVISIONING_ENABLED: "false"');

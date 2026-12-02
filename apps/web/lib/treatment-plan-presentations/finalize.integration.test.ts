@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { and, eq, sql } from "drizzle-orm";
-import { consentRequests, visitTreatmentPlanResponses } from "@openpims/db";
-import { db } from "@openpims/db/client";
+import { consentRequests, visitTreatmentPlanResponses } from "@vetclicklab/db";
+import { db } from "@vetclicklab/db/client";
 import { withTenant } from "@/lib/tenant-db";
 import { finalizeTreatmentPlanResponseForConsent } from "./finalize";
 

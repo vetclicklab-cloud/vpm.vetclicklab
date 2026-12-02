@@ -1,5 +1,5 @@
 {
-  "extends": "@openpims/config/tsconfig.nextjs.json",
+  "extends": "@vetclicklab/config/tsconfig.nextjs.json",
   "compilerOptions": {
     "plugins": [{ "name": "next" }],
     "paths": {

@@ -3,7 +3,7 @@ import {
   visitTreatmentPlanPresentations,
   visitTreatmentPlanResponseLines,
   visitTreatmentPlanResponses,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { finalizeTreatmentPlanResponseForConsent } from "./finalize";
 
 function fakeDatabase(selectResults: unknown[][]) {

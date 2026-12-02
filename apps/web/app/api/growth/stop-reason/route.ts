@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { sql } from "drizzle-orm";
-import { db } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
 import {
   isStopReason,
   STOP_REASON_LABELS,

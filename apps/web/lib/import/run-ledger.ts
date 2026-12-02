@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { and, eq, isNull } from "drizzle-orm";
-import { migrationRuns, practices } from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+import { migrationRuns, practices } from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 
 export const MIGRATION_PREVIEW_TTL_MS = 24 * 60 * 60 * 1000;
 

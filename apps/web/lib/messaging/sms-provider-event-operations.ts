@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import { rowsFromExecute } from "@/lib/db/execute-rows";
 import { withSystem } from "@/lib/tenant-db";
 import { smsProviderEventQuarantineIsRemediatedSql } from "./sms-provider-event-resolution-status";

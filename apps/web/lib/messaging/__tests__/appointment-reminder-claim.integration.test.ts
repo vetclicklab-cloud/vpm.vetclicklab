@@ -5,8 +5,8 @@ import { eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { Database } from "@openpims/db/client";
-import * as schema from "@openpims/db";
+import type { Database } from "@vetclicklab/db/client";
+import * as schema from "@vetclicklab/db";
 import { withTenant } from "@/lib/tenant-db";
 import {
   type AppointmentReminderClaim,
@@ -1184,7 +1184,7 @@ integration("appointment reminder claim under PostgreSQL concurrency", () => {
       await admin.unsafe(`create database "${databaseName}"`);
       try {
         for (const command of ["db:migrate", "db:rls"]) {
-          execFileSync("pnpm", ["--filter", "@openpims/db", command], {
+          execFileSync("pnpm", ["--filter", "@vetclicklab/db", command], {
             cwd: resolve(process.cwd(), "../.."),
             env: { ...process.env, DATABASE_URL: databaseUrl.toString() },
             stdio: "pipe",

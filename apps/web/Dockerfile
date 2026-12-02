@@ -22,7 +22,7 @@ COPY --from=deps /app/packages/db/node_modules ./packages/db/node_modules
 COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN pnpm build --filter=@openpims/web
+RUN pnpm build --filter=@vetclicklab/web
 
 # --- Runner ---
 FROM base AS runner

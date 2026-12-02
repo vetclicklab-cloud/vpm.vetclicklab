@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { sql } from "drizzle-orm";
-import { db } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
 import {
   describeDrift,
   driftIsClean,
   findSchemaDrift,
-} from "@openpims/db/schema-drift";
+} from "@vetclicklab/db/schema-drift";
 import {
   STRIPE_PRICE_CLOUD_LOCATION_ANNUAL_ENV,
   STRIPE_PRICE_CLOUD_LOCATION_ENV,

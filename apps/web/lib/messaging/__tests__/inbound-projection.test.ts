@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import { projectInboundSmsReplyInTransaction } from "../inbound";
 
 type RecordedWrite = { table: string; values: Record<string, unknown> };

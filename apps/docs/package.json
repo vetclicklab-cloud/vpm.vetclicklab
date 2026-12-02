@@ -1,5 +1,5 @@
 {
-  "name": "@openpims/docs",
+  "name": "@vetclicklab/docs",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -18,7 +18,7 @@
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
-    "@openpims/config": "workspace:*",
+    "@vetclicklab/config": "workspace:*",
     "@playwright/test": "^1.58.2",
     "@types/node": "^20.0.0",
     "@types/react": "^19.2.18",

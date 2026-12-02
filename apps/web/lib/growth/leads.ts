@@ -1,6 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { sql } from "drizzle-orm";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import type { DemoDisclosureVersion } from "@/lib/growth/demo-disclosure";
 
 export const LEAD_CAPTURE_SECRET_ENV = "LEAD_CAPTURE_SECRET";

@@ -46,8 +46,8 @@ import {
   patientMergeEvents,
   auditLog,
   practices,
-} from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import { alias } from "drizzle-orm/pg-core";
 import { dispatchWebhookEvent } from "@/lib/webhook-dispatcher";
 import {

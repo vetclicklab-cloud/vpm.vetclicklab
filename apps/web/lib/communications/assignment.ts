@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { communications } from "@openpims/db";
+import { communications } from "@vetclicklab/db";
 
 export function latestAssignedToForClient(
   practiceId: string,

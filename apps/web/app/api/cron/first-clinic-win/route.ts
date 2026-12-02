@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { and, eq, gt, isNotNull, isNull, sql, type SQL } from "drizzle-orm";
-import { db, type Database } from "@openpims/db/client";
-import { practices } from "@openpims/db";
+import { db, type Database } from "@vetclicklab/db/client";
+import { practices } from "@vetclicklab/db";
 import { billingEnforced } from "@/lib/billing/plans";
 import { billingContactEmail } from "@/lib/billing/contact";
 import { firstClinicWinConfig } from "@/lib/billing/first-clinic-win";

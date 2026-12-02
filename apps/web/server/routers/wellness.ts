@@ -8,8 +8,8 @@ import {
   clients,
   patients,
   practices,
-} from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import { formatDateInputForTimeZone } from "@/lib/date-input";
 import { computeNextBillingDate } from "@/lib/wellness/billing";
 import { generateDueWellnessInvoices } from "@/lib/wellness/invoicing";

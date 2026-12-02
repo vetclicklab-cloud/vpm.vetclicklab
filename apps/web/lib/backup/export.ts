@@ -8,7 +8,7 @@ import {
   getTableColumns,
 } from "drizzle-orm";
 import { createHash, randomUUID } from "node:crypto";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import { withSystem } from "@/lib/tenant-db";
 import { redactSecrets } from "@/lib/audit";
 import { normalizeE164 } from "@/lib/messaging/phone";
@@ -101,7 +101,7 @@ import {
   webhooks,
   wellnessEnrollments,
   wellnessPlans,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 
 /**
  * Full, owned export of a single practice's core data — used by the scheduled

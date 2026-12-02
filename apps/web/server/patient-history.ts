@@ -16,7 +16,7 @@ import {
   users,
   vaccinationRecords,
   vitalSigns,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import {
   patientHistoryContainsPattern,
   type PatientHistoryRecordType,

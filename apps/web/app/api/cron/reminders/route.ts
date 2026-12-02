@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { eq, and, isNull, gte, lte, sql } from "drizzle-orm";
-import { db } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
 import {
   appointments,
   patients,
@@ -11,7 +11,7 @@ import {
   locationMessaging,
   locations,
   emailSuppressions,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { sendAppointmentReminder } from "@/lib/email";
 import { sendAppointmentReminderSms } from "@/lib/sms";
 import { isQuietHours, pickReminderChannel } from "@/lib/messaging/reminders";

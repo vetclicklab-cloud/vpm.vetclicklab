@@ -21,10 +21,10 @@ describe("self-hosting operations docs", () => {
     const testRls = readFileSync("../../packages/db/test-rls.ts", "utf8");
 
     expect(rootPackage.scripts["db:rls"]).toBe(
-      "pnpm --filter @openpims/db db:rls",
+      "pnpm --filter @vetclicklab/db db:rls",
     );
     expect(rootPackage.scripts["db:rls:test"]).toBe(
-      "pnpm --filter @openpims/db db:rls:test",
+      "pnpm --filter @vetclicklab/db db:rls:test",
     );
 
     expect(compose).toContain("minio-bootstrap:");

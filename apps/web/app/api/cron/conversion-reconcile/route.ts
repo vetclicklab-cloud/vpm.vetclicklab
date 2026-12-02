@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { db } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
 import { alertOps } from "@/lib/alerts";
 import { reconcileConversionMilestones } from "@/lib/conversion-milestones";
 import { reconcileRegistrationFirstTouches } from "@/lib/funnel-events-server";

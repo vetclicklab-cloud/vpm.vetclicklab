@@ -82,7 +82,7 @@ vi.mock("@/lib/api-auth", () => ({
   authenticateApiKey: mocks.authenticateApiKey,
 }));
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: mocks.db,
 }));
 
@@ -96,7 +96,7 @@ vi.mock("@/lib/webhook-dispatcher", () => ({
 
 const { POST } = await import("./route");
 const { appointments, patients, practices, users } =
-  await import("@openpims/db");
+  await import("@vetclicklab/db");
 const { SOAP_SECTION_MAX_LENGTH } = await import("@/lib/records/soap-content");
 const { SOAP_NOTE_TEMPLATES } = await import("@/lib/records/soap-templates");
 const { JSON_REQUEST_BODY_MAX_BYTES } = await import("@/lib/request-json");

@@ -1,5 +1,5 @@
 {
-  "name": "@openpims/db",
+  "name": "@vetclicklab/db",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -29,7 +29,7 @@
     "db:consent-evidence:test": "tsx test-consent-evidence-integrity.ts",
     "db:sms-provider-resolutions:test": "tsx test-sms-provider-event-resolutions.ts",
     "db:migration-runs:test": "tsx test-migration-runs.ts",
-    "db:migrations:check": "pnpm --filter @openpims/web exec vitest run lib/__tests__/migration-journal-integrity.test.ts lib/__tests__/db-migrations.test.ts",
+    "db:migrations:check": "pnpm --filter @vetclicklab/web exec vitest run lib/__tests__/migration-journal-integrity.test.ts lib/__tests__/db-migrations.test.ts",
     "db:drift": "tsx check-drift.ts",
     "db:baseline": "tsx baseline.ts",
     "db:studio": "drizzle-kit studio",
@@ -41,7 +41,7 @@
     "postgres": "^3.4.0"
   },
   "devDependencies": {
-    "@openpims/config": "workspace:*",
+    "@vetclicklab/config": "workspace:*",
     "drizzle-kit": "^0.31.10",
     "tsx": "^4.23.12",
     "typescript": "^5.5.0"

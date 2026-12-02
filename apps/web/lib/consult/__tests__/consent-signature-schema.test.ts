@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getTableConfig } from "drizzle-orm/pg-core";
-import { consentRequests } from "@openpims/db";
+import { consentRequests } from "@vetclicklab/db";
 
 describe("consent signature persistence schema", () => {
   it("stores nullable exact PNG evidence without invalidating legacy rows", () => {

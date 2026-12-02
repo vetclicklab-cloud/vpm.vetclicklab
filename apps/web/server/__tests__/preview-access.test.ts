@@ -27,7 +27,7 @@ vi.mock("@/lib/tenant-db", () => ({
       fn(database),
   ),
 }));
-vi.mock("@openpims/db/client", () => ({ db: mocks.db }));
+vi.mock("@vetclicklab/db/client", () => ({ db: mocks.db }));
 vi.mock("@/lib/audit", () => ({ recordAuditLog: vi.fn(async () => undefined) }));
 
 const { createRouter, createTRPCContext, protectedProcedure } = await import(

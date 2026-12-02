@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { and, eq, isNull, or } from "drizzle-orm";
 import type Stripe from "stripe";
-import { db } from "@openpims/db/client";
-import { practices } from "@openpims/db";
+import { db } from "@vetclicklab/db/client";
+import { practices } from "@vetclicklab/db";
 import { constructSubscriptionWebhookEvent, stripe as legacyStripe, subscriptionStripe } from "@/lib/stripe";
 import type { SubscriptionBillingAccount } from "./stripe-accounts";
 import {

@@ -41,7 +41,7 @@ export async function disposableClinic() {
       "db:rls",
       "db:migrations:conformance",
     ]) {
-      execFileSync("pnpm", ["--filter", "@openpims/db", command], {
+      execFileSync("pnpm", ["--filter", "@vetclicklab/db", command], {
         cwd: resolve(process.cwd(), "../.."),
         env: {
           ...process.env,

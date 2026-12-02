@@ -1,6 +1,6 @@
 import { and, eq, isNull } from "drizzle-orm";
-import { practicePaymentAccounts } from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+import { practicePaymentAccounts } from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import { stripeConnectApplicationFeeBps } from "@/lib/stripe-config";
 
 export const STRIPE_CONNECT_PROVIDER = "stripe_connect";

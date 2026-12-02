@@ -15,7 +15,7 @@ vi.mock("next-auth", () => ({
 }));
 vi.mock("next/navigation", () => ({ redirect: (path: string) => { throw new Error(`redirect:${path}`); } }));
 vi.mock("@/lib/auth", () => ({ authOptions: {} }));
-vi.mock("@openpims/db/client", () => ({ db: {} }));
+vi.mock("@vetclicklab/db/client", () => ({ db: {} }));
 vi.mock("@/lib/tenant-db", () => ({
   withTenant: async (_db: unknown, _id: string, fn: (tx: unknown) => unknown) => {
     const row = { ...mocks.practice, role: mocks.role, sessionVersion: mocks.sessionVersion };

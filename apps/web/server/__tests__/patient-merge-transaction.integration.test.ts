@@ -45,13 +45,13 @@ describeWithPatientMergePostgres(
       await adminSql.unsafe(`create database "${databaseName}"`);
 
       try {
-        execFileSync("pnpm", ["--filter", "@openpims/db", "db:migrate"], {
+        execFileSync("pnpm", ["--filter", "@vetclicklab/db", "db:migrate"], {
           cwd: repoRoot,
           env: { ...process.env, DATABASE_URL: databaseUrl.toString() },
           encoding: "utf8",
           timeout: 45_000,
         });
-        execFileSync("pnpm", ["--filter", "@openpims/db", "db:rls"], {
+        execFileSync("pnpm", ["--filter", "@vetclicklab/db", "db:rls"], {
           cwd: repoRoot,
           env: { ...process.env, DATABASE_URL: databaseUrl.toString() },
           encoding: "utf8",

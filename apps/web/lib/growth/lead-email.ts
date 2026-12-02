@@ -1,7 +1,7 @@
 import { and, eq, lte } from "drizzle-orm";
-import { db } from "@openpims/db/client";
-import type { Database } from "@openpims/db/client";
-import { growthLeadEmails } from "@openpims/db";
+import { db } from "@vetclicklab/db/client";
+import type { Database } from "@vetclicklab/db/client";
+import { growthLeadEmails } from "@vetclicklab/db";
 import { alertOps } from "@/lib/alerts";
 import { emailPreferenceRecipientHash } from "@/lib/email-preferences";
 import {

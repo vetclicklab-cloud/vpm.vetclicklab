@@ -2,13 +2,13 @@ import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
-import * as schema from "@openpims/db";
+import * as schema from "@vetclicklab/db";
 import {
   consentReceiptCapabilities,
   consentRequests,
   files,
-} from "@openpims/db";
-import { db } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import { db } from "@vetclicklab/db/client";
 import { withTenant } from "@/lib/tenant-db";
 import {
   hashConsentReceiptToken,

@@ -49,7 +49,7 @@ try {
   await admin.unsafe(`create role "${foreignRole}" nologin`);
   await admin.unsafe(`create database "${databaseName}" owner "${runnerRole}"`);
 
-  execFileSync("pnpm", ["--filter", "@openpims/db", "db:migrate"], {
+  execFileSync("pnpm", ["--filter", "@vetclicklab/db", "db:migrate"], {
     cwd: repoRoot,
     env: { ...process.env, DATABASE_URL: runnerUrl.toString() },
     encoding: "utf8",

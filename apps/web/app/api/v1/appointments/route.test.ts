@@ -112,7 +112,7 @@ vi.mock("@/lib/api-auth", () => ({
   authenticateApiKey: mocks.authenticateApiKey,
 }));
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: mocks.db,
 }));
 
@@ -130,7 +130,7 @@ vi.mock("@/lib/funnel-events-server", () => ({
 }));
 
 const { GET, POST } = await import("./route");
-const { appointments, clients, practices } = await import("@openpims/db");
+const { appointments, clients, practices } = await import("@vetclicklab/db");
 const { APPOINTMENT_NOTES_MAX_LENGTH } = await import("@/lib/compat/openvpm");
 const { JSON_REQUEST_BODY_MAX_BYTES } = await import("@/lib/request-json");
 const { MAX_OFFSET } = await import("@/lib/compat/shared/pagination");

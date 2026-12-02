@@ -1,10 +1,10 @@
 import { and, eq, isNotNull, sql } from "drizzle-orm";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   practiceConversionMilestones,
   practices,
   stripeEvents,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { withSystem } from "@/lib/tenant-db";
 
 export const PRACTICE_CONVERSION_MILESTONES = [

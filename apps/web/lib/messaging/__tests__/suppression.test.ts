@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { smsSuppressions } from "@openpims/db";
+import { smsSuppressions } from "@vetclicklab/db";
 
 const mocks = vi.hoisted(() => {
   const insertReturning = vi.fn(async () => [{ id: "event-1" }]);
@@ -33,7 +33,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: {},
 }));
 

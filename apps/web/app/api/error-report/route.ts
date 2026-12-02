@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { db } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
 import { captureException } from "@/lib/error-tracking";
 import {
   CLIENT_ERROR_FAMILIES,

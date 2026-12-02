@@ -63,7 +63,7 @@ importers:
         specifier: ^19.2.8
         version: 19.2.8(react@19.2.8)
     devDependencies:
-      '@openpims/config':
+      '@vetclicklab/config':
         specifier: workspace:*
         version: link:../../packages/config
       '@playwright/test':
@@ -111,13 +111,13 @@ importers:
       '@aws-sdk/s3-request-presigner':
         specifier: ^3.1105.0
         version: 3.1105.0
-      '@openpims/api':
+      '@vetclicklab/api':
         specifier: workspace:*
         version: link:../../packages/api
-      '@openpims/db':
+      '@vetclicklab/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@openpims/email':
+      '@vetclicklab/email':
         specifier: workspace:*
         version: link:../../packages/email
       '@radix-ui/react-avatar':
@@ -253,7 +253,7 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
     devDependencies:
-      '@openpims/config':
+      '@vetclicklab/config':
         specifier: workspace:*
         version: link:../../packages/config
       '@types/bcryptjs':
@@ -302,7 +302,7 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
     devDependencies:
-      '@openpims/config':
+      '@vetclicklab/config':
         specifier: workspace:*
         version: link:../config
       typescript:
@@ -333,7 +333,7 @@ importers:
         specifier: ^3.4.0
         version: 3.4.8
     devDependencies:
-      '@openpims/config':
+      '@vetclicklab/config':
         specifier: workspace:*
         version: link:../config
       drizzle-kit:
@@ -361,7 +361,7 @@ importers:
         specifier: ^19.2.8
         version: 19.2.8(react@19.2.8)
     devDependencies:
-      '@openpims/config':
+      '@vetclicklab/config':
         specifier: workspace:*
         version: link:../config
       '@types/node':

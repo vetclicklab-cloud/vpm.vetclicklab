@@ -10,9 +10,9 @@ import {
 import { and, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
-import * as schema from "@openpims/db";
-import { consentRequests, files, practices } from "@openpims/db";
-import { db } from "@openpims/db/client";
+import * as schema from "@vetclicklab/db";
+import { consentRequests, files, practices } from "@vetclicklab/db";
+import { db } from "@vetclicklab/db/client";
 import { hashConsentToken } from "@/lib/consult/tokens";
 import { withTenant } from "@/lib/tenant-db";
 import { checksumSha256Hex } from "@/lib/file-replication";

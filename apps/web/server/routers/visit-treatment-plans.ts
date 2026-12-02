@@ -19,8 +19,8 @@ import {
   visitTreatmentPlanResponseLines,
   visitTreatmentPlanResponses,
   visitTreatmentPlans,
-} from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 
 import { centsToMoney, moneyToCents } from "@/lib/billing/invoice-balance";
 import { rowsFromExecute } from "@/lib/db/execute-rows";

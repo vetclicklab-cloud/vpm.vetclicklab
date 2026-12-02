@@ -27,7 +27,7 @@ async function loadEmail() {
 
 async function loadEmailBrand() {
   vi.resetModules();
-  return import("@openpims/email");
+  return import("@vetclicklab/email");
 }
 
 afterEach(() => {

@@ -47,21 +47,21 @@ root README.
 
    ```sh
    export NEXTAUTH_SECRET="$(openssl rand -base64 32)"
-   NEXT_PUBLIC_APP_URL=https://app.vetclicklab.com pnpm --filter @openpims/web build
+   NEXT_PUBLIC_APP_URL=https://app.vetclicklab.com pnpm --filter @vetclicklab/web build
    NODE_OPTIONS="--import $PWD/apps/docs/capture/clock.mjs" \
-     pnpm --filter @openpims/web exec next start -p 3100
+     pnpm --filter @vetclicklab/web exec next start -p 3100
    ```
 
 4. **Capture.**
 
    ```sh
-   pnpm --filter @openpims/docs capture
+   pnpm --filter @vetclicklab/docs capture
    ```
 
    To redo a few shots, keep the rest of the manifest:
 
    ```sh
-   DOCS_CAPTURE_ONLY=schedule,billing pnpm --filter @openpims/docs capture
+   DOCS_CAPTURE_ONLY=schedule,billing pnpm --filter @vetclicklab/docs capture
    ```
 
 Seed on the same day you capture. The clock moves only the time of day,

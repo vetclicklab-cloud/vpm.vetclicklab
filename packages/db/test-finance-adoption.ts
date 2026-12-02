@@ -225,7 +225,7 @@ try {
   await owner.end();
   owner = undefined;
 
-  execFileSync("pnpm", ["--filter", "@openpims/db", "db:rls"], {
+  execFileSync("pnpm", ["--filter", "@vetclicklab/db", "db:rls"], {
     cwd: repoRoot,
     env: {
       ...process.env,

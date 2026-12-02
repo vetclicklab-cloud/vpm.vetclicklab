@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
   alertOps: vi.fn(async () => undefined),
 }));
 
-vi.mock("@openpims/db/client", () => ({ db: mocks.db }));
+vi.mock("@vetclicklab/db/client", () => ({ db: mocks.db }));
 vi.mock("@/lib/cron-auth", () => ({ cronAuthError: mocks.cronAuthError }));
 vi.mock("@/lib/conversion-milestones", () => ({
   reconcileConversionMilestones: mocks.reconcileConversionMilestones,

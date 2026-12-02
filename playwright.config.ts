@@ -3,7 +3,7 @@ import { defineConfig } from "@playwright/test";
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3000";
 const webServerCommand =
   process.env.PLAYWRIGHT_WEB_SERVER_COMMAND ??
-  "pnpm dev --filter=@openpims/web";
+  "pnpm dev --filter=@vetclicklab/web";
 
 export default defineConfig({
   testDir: "./e2e",

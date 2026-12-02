@@ -4,7 +4,7 @@ import path from "node:path";
 import { createHash, randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { and, eq, isNull } from "drizzle-orm";
-import { db } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
 import {
   appointments,
   authTokens,
@@ -15,7 +15,7 @@ import {
   practicePaymentAccounts,
   practices,
   users,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 
 /**
  * Fresh-clinic mock launch flow (2026-07-01 readiness pass).

@@ -1,7 +1,7 @@
 import { eq, and, isNull } from "drizzle-orm";
 import { NextResponse } from "next/server";
-import { db } from "@openpims/db/client";
-import { clients } from "@openpims/db";
+import { db } from "@vetclicklab/db/client";
+import { clients } from "@vetclicklab/db";
 import { authenticateApiKey } from "@/lib/api-auth";
 import { withTenant } from "@/lib/tenant-db";
 import {

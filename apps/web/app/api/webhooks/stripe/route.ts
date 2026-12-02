@@ -1,14 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { TRPCError } from "@trpc/server";
 import { eq, and, isNull, sum } from "drizzle-orm";
-import { db } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
 import {
   invoiceAdjustments,
   invoices,
   payments,
   practices,
   appointments,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import {
   captureStripeCheckoutAuthorization,
   constructWebhookEvent,

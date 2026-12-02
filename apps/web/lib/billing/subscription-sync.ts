@@ -1,6 +1,6 @@
 import { and, eq, isNull, sql } from "drizzle-orm";
-import { locations, practices, users } from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+import { locations, practices, users } from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import { alertOps } from "@/lib/alerts";
 import { stripe as legacyStripe, subscriptionStripe } from "@/lib/stripe";
 import { subscriptionBillingAccount } from "./stripe-accounts";

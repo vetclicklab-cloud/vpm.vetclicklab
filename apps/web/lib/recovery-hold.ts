@@ -1,6 +1,6 @@
 import { and, eq, isNull } from "drizzle-orm";
-import type { Database } from "@openpims/db/client";
-import { practices } from "@openpims/db";
+import type { Database } from "@vetclicklab/db/client";
+import { practices } from "@vetclicklab/db";
 
 type RecoveryHoldDb = Pick<Database, "select">;
 

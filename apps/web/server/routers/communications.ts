@@ -10,8 +10,8 @@ import {
   locationMessaging,
   locations,
   users,
-} from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import { alertOps } from "@/lib/alerts";
 import { sendEmail } from "@/lib/email";
 import { normalizeE164 } from "@/lib/messaging";

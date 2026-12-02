@@ -1,6 +1,6 @@
 import { and, eq, isNotNull, isNull, sql } from "drizzle-orm";
-import { db } from "@openpims/db/client";
-import { usageRecords, practices } from "@openpims/db";
+import { db } from "@vetclicklab/db/client";
+import { usageRecords, practices } from "@vetclicklab/db";
 import { withSystem } from "@/lib/tenant-db";
 import { alertOps } from "@/lib/alerts";
 import { billingEnforced } from "./plans";

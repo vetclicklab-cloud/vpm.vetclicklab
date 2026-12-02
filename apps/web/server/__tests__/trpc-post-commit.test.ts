@@ -77,7 +77,7 @@ vi.mock("@/lib/billing/plans", () => ({
   isEntitled: () => true,
   effectiveTier: () => "cloud",
 }));
-vi.mock("@openpims/db/client", () => ({ db: mocks.db }));
+vi.mock("@vetclicklab/db/client", () => ({ db: mocks.db }));
 
 const { createRouter, protectedProcedure, publicProcedure } =
   await import("../trpc");

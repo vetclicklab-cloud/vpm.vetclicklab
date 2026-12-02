@@ -1,4 +1,4 @@
-import type { clients, patients, appointments, soapNotes } from "@openpims/db";
+import type { clients, patients, appointments, soapNotes } from "@vetclicklab/db";
 
 type ClientRow = typeof clients.$inferSelect;
 type PatientRow = typeof patients.$inferSelect;

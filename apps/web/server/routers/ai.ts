@@ -19,8 +19,8 @@ import {
   clinicalRecordCorrections,
   invoices,
   practices,
-} from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import { AgentNotConfiguredError } from "@/lib/agent";
 import {
   SOAP_DRAFT_VISIT_CONTEXT_MAX_LENGTH,

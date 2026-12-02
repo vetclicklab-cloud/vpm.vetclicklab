@@ -11,7 +11,7 @@ import {
   users,
   vaccinationRecords,
   vitalSigns,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 
 function readRepoFile(path: string): string {
   return readFileSync(new URL(`../../../../${path}`, import.meta.url), "utf8");

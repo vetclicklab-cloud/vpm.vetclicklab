@@ -41,8 +41,8 @@ then run the dedicated command from the repository root:
 
 ```sh
 export DATABASE_URL=postgresql://openpims:openpims@localhost:5432/openpims
-pnpm --filter @openpims/db db:migrate
-pnpm --filter @openpims/web test:sms-concurrency
+pnpm --filter @vetclicklab/db db:migrate
+pnpm --filter @vetclicklab/web test:sms-concurrency
 ```
 
 The command forces these flags off regardless of the surrounding shell:

@@ -17,8 +17,8 @@ import {
   practices,
   locations,
   clinicalRecordCorrections,
-} from "@openpims/db";
-import { users } from "@openpims/db";
+} from "@vetclicklab/db";
+import { users } from "@vetclicklab/db";
 import { rateLimit } from "@/lib/rate-limit";
 import {
   appointmentCreatedWebhookPayload,

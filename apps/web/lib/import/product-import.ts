@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { and, eq, isNull } from "drizzle-orm";
-import { migrationRuns, practices, products } from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+import { migrationRuns, practices, products } from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import { migrationImportFingerprint } from "./fingerprint";
 import type {
   ShepherdProductAdaptation,

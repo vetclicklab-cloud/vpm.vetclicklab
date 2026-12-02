@@ -14,7 +14,7 @@ import {
 } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { createRouter, protectedProcedure, requireRole } from "../trpc";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   appointments,
   appointmentTypes,
@@ -27,7 +27,7 @@ import {
   recurringSeries,
   visitCloseouts,
   communications,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import {
   detectConflicts,
   conflictMessage,

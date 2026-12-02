@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { clinicalRecordCorrections, visitWorkItems } from "@openpims/db";
+import { clinicalRecordCorrections, visitWorkItems } from "@vetclicklab/db";
 
 const mocks = vi.hoisted(() => ({
   recordAuditLog: vi.fn(async () => undefined),

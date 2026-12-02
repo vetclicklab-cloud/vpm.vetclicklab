@@ -37,7 +37,7 @@ vi.mock("@/lib/tenant-db", () => ({
   withSystem: mocks.withSystem,
 }));
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: mocks.db,
 }));
 
@@ -47,7 +47,7 @@ vi.mock("@/lib/audit", () => ({
 
 const { createRouter, createTRPCContext, protectedProcedure, requireRole } =
   await import("../trpc");
-const { practices, users } = await import("@openpims/db");
+const { practices, users } = await import("@vetclicklab/db");
 
 const PRACTICE_ID = "00000000-0000-0000-0000-0000000000aa";
 const USER_ID = "00000000-0000-0000-0000-000000000001";

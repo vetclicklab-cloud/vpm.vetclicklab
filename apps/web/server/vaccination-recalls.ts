@@ -1,5 +1,5 @@
 import { and, eq, inArray, isNull, lt, or, sql } from "drizzle-orm";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   clients,
   communications,
@@ -10,7 +10,7 @@ import {
   practices,
   smsSuppressions,
   vaccinationRecords,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { sendVaccinationReminder } from "@/lib/email";
 import { normalizeEmailSuppressionAddress } from "@/lib/email-suppression";
 import { formatDateInputForTimeZone } from "@/lib/date-input";

@@ -10,8 +10,8 @@ import {
   clients,
   smsSuppressions,
   practices,
-} from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import { usageForPractice, currentPeriodMonth } from "@/lib/billing/usage";
 import { billingEnforced, getPlan } from "@/lib/billing/plans";
 import { normalizeE164 } from "@/lib/messaging";

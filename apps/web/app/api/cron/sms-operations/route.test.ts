@@ -44,7 +44,7 @@ const mocks = vi.hoisted(() => ({
   processSmsOperationsAlertState: vi.fn(),
 }));
 
-vi.mock("@openpims/db/client", () => ({ db: mocks.db }));
+vi.mock("@vetclicklab/db/client", () => ({ db: mocks.db }));
 vi.mock("@/lib/alerts", () => ({
   alertOps: mocks.alertOps,
   deliverOpsAlert: mocks.alertOps,

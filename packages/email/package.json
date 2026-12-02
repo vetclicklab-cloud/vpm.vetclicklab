@@ -1,5 +1,5 @@
 {
-  "name": "@openpims/email",
+  "name": "@vetclicklab/email",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,7 @@
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
-    "@openpims/config": "workspace:*",
+    "@vetclicklab/config": "workspace:*",
     "@types/node": "^20.0.0",
     "@types/react": "^19.2.18",
     "tsx": "^4.23.12",

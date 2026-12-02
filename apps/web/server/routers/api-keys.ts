@@ -2,8 +2,8 @@ import { z } from "zod";
 import { eq, and, isNull, desc, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { createRouter, protectedProcedure, requireRole } from "../trpc";
-import { apiKeys, practices } from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+import { apiKeys, practices } from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import {
   generateApiKey,
   API_SCOPES,

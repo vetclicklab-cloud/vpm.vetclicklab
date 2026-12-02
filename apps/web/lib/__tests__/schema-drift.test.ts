@@ -5,7 +5,7 @@ import {
   describeDrift,
   driftIsClean,
   findSchemaDrift,
-} from "@openpims/db/schema-drift";
+} from "@vetclicklab/db/schema-drift";
 
 /**
  * Regression cover for the failure that reached a customer: the deployed code

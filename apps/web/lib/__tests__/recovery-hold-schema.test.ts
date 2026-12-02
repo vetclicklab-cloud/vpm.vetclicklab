@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getTableConfig } from "drizzle-orm/pg-core";
-import { practices } from "@openpims/db";
+import { practices } from "@vetclicklab/db";
 
 describe("practice recovery hold schema", () => {
   it("persists a default-off hold with required evidence when active", () => {

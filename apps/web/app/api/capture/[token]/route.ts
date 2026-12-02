@@ -7,8 +7,8 @@ import {
   patients,
   practices,
   users,
-} from "@openpims/db";
-import { db, type Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import { db, type Database } from "@vetclicklab/db/client";
 import { withSystem, withTenant } from "@/lib/tenant-db";
 import { lockPracticeForExternalSideEffects } from "@/lib/recovery-hold";
 import { rateLimit, rateLimitResponseHeaders } from "@/lib/rate-limit";
