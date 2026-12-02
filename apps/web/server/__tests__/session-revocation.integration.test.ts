@@ -154,7 +154,7 @@ integration("Staff session revocation PostgreSQL contract", () => {
     await (db as unknown as { $client?: { end(): Promise<void> } }).$client
       ?.end()
       .catch(() => undefined);
-    globalThis.__openpimsDb = undefined;
+    globalThis.__vetclicklabDb = undefined;
     await owner?.end();
     if (admin) {
       await admin.unsafe(

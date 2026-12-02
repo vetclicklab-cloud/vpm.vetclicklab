@@ -184,7 +184,7 @@ function uploadRequest(
   if (options.contentLength != null) {
     headers.set("content-length", String(options.contentLength));
   }
-  return new Request("https://openvpm.test/api/upload", {
+  return new Request("https://vetclicklab.test/api/upload", {
     method: "POST",
     headers,
     body: formData,

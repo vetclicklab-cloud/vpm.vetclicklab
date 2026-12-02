@@ -13,11 +13,11 @@ import { baseColumns } from "./common";
 import { practices } from "./practices";
 
 /**
- * People who showed interest in OpenVPM before creating a clinic: hosted-demo
+ * People who showed interest in VetClickLab before creating a clinic: hosted-demo
  * visitors who passed the email gate (and, later, list subscribers).
  *
  * Global pre-tenant state behind a system-only RLS policy. The address is kept
- * so OpenVPM can send the follow-up the person signed up for; the anonymous id
+ * so VetClickLab can send the follow-up the person signed up for; the anonymous id
  * links privacy-safe funnel events (which tools they opened) to the lead.
  */
 export const growthLeads = pgTable(

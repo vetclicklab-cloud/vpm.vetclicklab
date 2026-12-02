@@ -660,16 +660,16 @@ describe("appointment reminder email outcomes through the Resend SDK", () => {
   });
 });
 
-describe("openvpmBrand", () => {
+describe("vetclicklabBrand", () => {
   it("trims configured email brand env values", async () => {
     vi.stubEnv("EMAIL_COMPANY_NAME", " Open Vet Ops ");
     vi.stubEnv("EMAIL_SUPPORT_ADDRESS", " support@example.com ");
     vi.stubEnv("EMAIL_COMPANY_ADDRESS", " 123 Clinic Way ");
     vi.stubEnv("NEXT_PUBLIC_APP_URL", " https://app.example.com ");
     vi.stubEnv("EMAIL_LOGO_URL", " https://cdn.example.com/logo.png ");
-    const { openvpmBrand } = await loadEmailBrand();
+    const { vetclicklabBrand } = await loadEmailBrand();
 
-    expect(openvpmBrand()).toMatchObject({
+    expect(vetclicklabBrand()).toMatchObject({
       name: "VetClickLab",
       companyName: "Open Vet Ops",
       supportEmail: "support@example.com",
@@ -685,15 +685,15 @@ describe("openvpmBrand", () => {
     vi.stubEnv("EMAIL_COMPANY_ADDRESS", "\n");
     vi.stubEnv("NEXT_PUBLIC_APP_URL", " ");
     vi.stubEnv("EMAIL_LOGO_URL", "   ");
-    const { openvpmBrand } = await loadEmailBrand();
+    const { vetclicklabBrand } = await loadEmailBrand();
 
-    expect(openvpmBrand()).toMatchObject({
+    expect(vetclicklabBrand()).toMatchObject({
       companyName: "VetClickLab",
       supportEmail: "support@vetclicklab.com",
       appUrl: "https://app.vetclicklab.com",
     });
-    expect(openvpmBrand().companyAddress).toBeUndefined();
-    expect(openvpmBrand().logoUrl).toBeUndefined();
+    expect(vetclicklabBrand().companyAddress).toBeUndefined();
+    expect(vetclicklabBrand().logoUrl).toBeUndefined();
   });
 });
 

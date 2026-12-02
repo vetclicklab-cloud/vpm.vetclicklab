@@ -7,7 +7,7 @@ import { withTenant } from "@/lib/tenant-db";
 import { apiError, withErrorHandling } from "@/lib/compat/shared/errors";
 import { parsePagination, paginated } from "@/lib/compat/shared/pagination";
 import { isUuid } from "@/lib/compat/shared/validation";
-import { toApiPatient } from "@/lib/compat/openvpm";
+import { toApiPatient } from "@/lib/compat/v1";
 import { assertActivePractice } from "@/lib/compat/shared/active-practice";
 
 export const dynamic = "force-dynamic";

@@ -84,7 +84,7 @@ describe("twilioProvider", () => {
     async (_label, sender, expectedSender) => {
       vi.stubEnv("TWILIO_ACCOUNT_SID", "AC123");
       vi.stubEnv("TWILIO_AUTH_TOKEN", "token");
-      vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://app.openvpm.test");
+      vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://app.vetclicklab.test");
       mocks.create.mockResolvedValue({ sid: "SM123" });
 
       await expect(
@@ -98,7 +98,7 @@ describe("twilioProvider", () => {
         expect.objectContaining({
           ...expectedSender,
           statusCallback:
-            "https://app.openvpm.test/api/webhooks/twilio#rc=5&rp=all",
+            "https://app.vetclicklab.test/api/webhooks/twilio#rc=5&rp=all",
         }),
       );
     },

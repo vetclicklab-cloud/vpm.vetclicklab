@@ -49,7 +49,7 @@ describe("usage reconciliation cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/usage-reconcile")
+      new Request("https://vetclicklab.test/api/cron/usage-reconcile")
     );
 
     expect(response.status).toBe(401);
@@ -60,7 +60,7 @@ describe("usage reconciliation cron", () => {
 
   it("reconciles a bounded batch and reports ok heartbeat metrics", async () => {
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/usage-reconcile")
+      new Request("https://vetclicklab.test/api/cron/usage-reconcile")
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -92,7 +92,7 @@ describe("usage reconciliation cron", () => {
     });
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/usage-reconcile")
+      new Request("https://vetclicklab.test/api/cron/usage-reconcile")
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -126,7 +126,7 @@ describe("usage reconciliation cron", () => {
     });
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/usage-reconcile")
+      new Request("https://vetclicklab.test/api/cron/usage-reconcile")
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -155,7 +155,7 @@ describe("usage reconciliation cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/usage-reconcile")
+      new Request("https://vetclicklab.test/api/cron/usage-reconcile")
     );
 
     expect(response.status).toBe(500);

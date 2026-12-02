@@ -16,7 +16,7 @@ import {
   type SoapNoteCreate,
   SoapNoteCreateSchema,
   toApiSoapNote,
-} from "@/lib/compat/openvpm";
+} from "@/lib/compat/v1";
 import {
   hasSoapContent,
   normalizeSoapSection,

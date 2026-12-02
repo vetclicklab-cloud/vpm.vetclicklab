@@ -34,7 +34,7 @@ export const conversionEvidenceSourceEnum = pgEnum(
  * This table is deliberately separate from `funnel_events`: browser journey
  * events remain an append-only analytics ledger, while these rows can be
  * reconciled to an earlier exact source timestamp if delayed evidence arrives.
- * `occurred_at` is the business-event time; `observed_at` is only when OpenVPM
+ * `occurred_at` is the business-event time; `observed_at` is only when VetClickLab
  * first projected it and must never be used as a conversion timestamp.
  */
 export const practiceConversionMilestones = pgTable(

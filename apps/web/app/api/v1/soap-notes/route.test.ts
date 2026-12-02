@@ -119,7 +119,7 @@ function soapBody(overrides: Record<string, unknown> = {}) {
 }
 
 function request(body: Record<string, unknown>) {
-  return new Request("https://openvpm.test/api/v1/soap-notes", {
+  return new Request("https://vetclicklab.test/api/v1/soap-notes", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
@@ -127,7 +127,7 @@ function request(body: Record<string, unknown>) {
 }
 
 function oversizedRequest() {
-  return new Request("https://openvpm.test/api/v1/soap-notes", {
+  return new Request("https://vetclicklab.test/api/v1/soap-notes", {
     method: "POST",
     headers: {
       "content-length": String(JSON_REQUEST_BODY_MAX_BYTES + 1),

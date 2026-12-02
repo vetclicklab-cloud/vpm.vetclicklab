@@ -40,7 +40,7 @@ describe("SMS provider-event projection cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/sms-provider-events"),
+      new Request("https://vetclicklab.test/api/cron/sms-provider-events"),
     );
 
     expect(response.status).toBe(401);
@@ -49,7 +49,7 @@ describe("SMS provider-event projection cron", () => {
 
   it("runs a bounded writer and emits a PHI-free heartbeat", async () => {
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/sms-provider-events"),
+      new Request("https://vetclicklab.test/api/cron/sms-provider-events"),
     );
 
     expect(response.status).toBe(200);
@@ -79,7 +79,7 @@ describe("SMS provider-event projection cron", () => {
     });
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/sms-provider-events"),
+      new Request("https://vetclicklab.test/api/cron/sms-provider-events"),
     );
 
     expect(response.status).toBe(200);
@@ -106,7 +106,7 @@ describe("SMS provider-event projection cron", () => {
     mocks.alertOps.mockRejectedValueOnce(new Error("alert unavailable"));
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/sms-provider-events"),
+      new Request("https://vetclicklab.test/api/cron/sms-provider-events"),
     );
 
     expect(response.status).toBe(200);
@@ -125,7 +125,7 @@ describe("SMS provider-event projection cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/sms-provider-events"),
+      new Request("https://vetclicklab.test/api/cron/sms-provider-events"),
     );
 
     expect(response.status).toBe(500);

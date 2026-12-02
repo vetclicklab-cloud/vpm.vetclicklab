@@ -10,7 +10,7 @@ import {
   notFound,
 } from "@/lib/compat/shared/errors";
 import { isUuid } from "@/lib/compat/shared/validation";
-import { toApiPatient } from "@/lib/compat/openvpm";
+import { toApiPatient } from "@/lib/compat/v1";
 import { assertActivePractice } from "@/lib/compat/shared/active-practice";
 
 export const dynamic = "force-dynamic";

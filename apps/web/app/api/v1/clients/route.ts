@@ -6,7 +6,7 @@ import { authenticateApiKey } from "@/lib/api-auth";
 import { withTenant } from "@/lib/tenant-db";
 import { withErrorHandling } from "@/lib/compat/shared/errors";
 import { parsePagination, paginated } from "@/lib/compat/shared/pagination";
-import { toApiClient } from "@/lib/compat/openvpm";
+import { toApiClient } from "@/lib/compat/v1";
 import { assertActivePractice } from "@/lib/compat/shared/active-practice";
 
 export const dynamic = "force-dynamic";

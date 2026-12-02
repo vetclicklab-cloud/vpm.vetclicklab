@@ -184,7 +184,7 @@ function captureRequest(
   if (file) formData.append("file", file);
   const headers = new Headers();
   if (idempotencyKey) headers.set("Idempotency-Key", idempotencyKey);
-  return new Request(`https://openvpm.test/api/capture/${tokenParam}`, {
+  return new Request(`https://vetclicklab.test/api/capture/${tokenParam}`, {
     method: "POST",
     headers,
     body: formData,

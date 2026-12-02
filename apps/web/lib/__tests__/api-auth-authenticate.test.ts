@@ -116,7 +116,7 @@ const ACTIVE_PRACTICE = [
 ];
 
 function apiRequest(key = "ovpm_invalid") {
-  return new Request("https://openvpm.test/api/v1/clients", {
+  return new Request("https://vetclicklab.test/api/v1/clients", {
     headers: {
       authorization: `Bearer ${key}`,
       "x-forwarded-for": "203.0.113.10, 198.51.100.5",
@@ -125,7 +125,7 @@ function apiRequest(key = "ovpm_invalid") {
 }
 
 function apiRequestWithoutKey() {
-  return new Request("https://openvpm.test/api/v1/clients", {
+  return new Request("https://vetclicklab.test/api/v1/clients", {
     headers: {
       "x-forwarded-for": "203.0.113.10, 198.51.100.5",
     },

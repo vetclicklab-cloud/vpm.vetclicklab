@@ -41,7 +41,7 @@ Thank you for your interest in contributing to VetClickLab!
 ## Testing
 
 - **Unit tests** (Vitest): `pnpm test`. Co-locate as `*.test.ts` next to the code
-  (e.g. `lib/compat/openvpm/__tests__/`). Pure logic — mappers, helpers — should
+  (e.g. `lib/compat/v1/__tests__/`). Pure logic — mappers, helpers — should
   be unit-tested without a database.
 - **E2E tests** (Playwright): `pnpm test:e2e`.
 

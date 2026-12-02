@@ -90,7 +90,7 @@ describe("setup recovery cron", () => {
       new Response("Unauthorized", { status: 401 }) as never,
     );
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/setup-recovery"),
+      new Request("https://vetclicklab.test/api/cron/setup-recovery"),
     );
     expect(response.status).toBe(401);
     expect(mocks.execute).not.toHaveBeenCalled();
@@ -100,7 +100,7 @@ describe("setup recovery cron", () => {
   it("no-ops when hosted billing is disabled", async () => {
     mocks.billingEnforced.mockReturnValueOnce(false);
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/setup-recovery"),
+      new Request("https://vetclicklab.test/api/cron/setup-recovery"),
     );
     await expect(response.json()).resolves.toEqual({ disabled: true, sent: 0 });
     expect(mocks.execute).not.toHaveBeenCalled();
@@ -115,7 +115,7 @@ describe("setup recovery cron", () => {
   it("sends one exact stage-specific first recovery email", async () => {
     mocks.execute.mockResolvedValueOnce([candidate()]);
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/setup-recovery"),
+      new Request("https://vetclicklab.test/api/cron/setup-recovery"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -188,7 +188,7 @@ describe("setup recovery cron", () => {
       }),
     ]);
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/setup-recovery"),
+      new Request("https://vetclicklab.test/api/cron/setup-recovery"),
     );
     await expect(response.json()).resolves.toMatchObject({
       candidates: 2,
@@ -220,7 +220,7 @@ describe("setup recovery cron", () => {
   it("reports failures without exposing candidate details", async () => {
     mocks.execute.mockRejectedValueOnce(new Error("database unavailable"));
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/setup-recovery"),
+      new Request("https://vetclicklab.test/api/cron/setup-recovery"),
     );
     expect(response.status).toBe(500);
     await expect(response.json()).resolves.toEqual({

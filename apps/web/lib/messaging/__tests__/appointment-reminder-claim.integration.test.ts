@@ -991,7 +991,7 @@ async function interruptedSmsFallbackEmailIsResentByEmail(f: ReminderFixture) {
 }
 
 type CachedDbGlobal = {
-  __openpimsDb?: { client: { end: (o: { timeout: number }) => Promise<void> } };
+  __vetclicklabDb?: { client: { end: (o: { timeout: number }) => Promise<void> } };
 };
 
 /** Run app modules that use the shared database client against this DB. */
@@ -1002,8 +1002,8 @@ async function withLiveDatabase<T>(databaseUrl: string, fn: () => Promise<T>) {
     return await fn();
   } finally {
     const cache = globalThis as CachedDbGlobal;
-    await cache.__openpimsDb?.client.end({ timeout: 5 });
-    cache.__openpimsDb = undefined;
+    await cache.__vetclicklabDb?.client.end({ timeout: 5 });
+    cache.__vetclicklabDb = undefined;
   }
 }
 

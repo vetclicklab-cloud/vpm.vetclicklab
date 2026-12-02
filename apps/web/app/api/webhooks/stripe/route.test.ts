@@ -130,7 +130,7 @@ function checkoutEvent(overrides: Record<string, unknown> = {}) {
 }
 
 function stripeRequest() {
-  return new Request("https://openvpm.test/api/webhooks/stripe", {
+  return new Request("https://vetclicklab.test/api/webhooks/stripe", {
     method: "POST",
     headers: { "stripe-signature": "sig" },
     body: "{}",
@@ -138,7 +138,7 @@ function stripeRequest() {
 }
 
 function oversizedStripeRequest() {
-  return new Request("https://openvpm.test/api/webhooks/stripe", {
+  return new Request("https://vetclicklab.test/api/webhooks/stripe", {
     method: "POST",
     headers: {
       "stripe-signature": "sig",
@@ -149,7 +149,7 @@ function oversizedStripeRequest() {
 }
 
 function streamedOversizedStripeRequest() {
-  return new Request("https://openvpm.test/api/webhooks/stripe", {
+  return new Request("https://vetclicklab.test/api/webhooks/stripe", {
     method: "POST",
     headers: { "stripe-signature": "sig" },
     body: "x".repeat(STRIPE_WEBHOOK_BODY_MAX_BYTES + 1),

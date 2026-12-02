@@ -23,7 +23,7 @@ export const userRoleEnum = pgEnum("user_role", [
   "technician",
   "front_desk",
   // Read-only access — can view everything in their practice but cannot
-  // mutate. Useful for running OpenVPM as a parallel backup/secondary.
+  // mutate. Useful for running VetClickLab as a parallel backup/secondary.
   "viewer",
 ]);
 

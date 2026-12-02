@@ -566,7 +566,7 @@ try {
         ${ids.locationA}, 'provider_state_observed',
         'registration_reconciliation', 'suspended', 'active', 'telnyx',
         'brand-resolution-test', 'campaign-resolution-test', 'system',
-        'OpenVPM system', ${ids.carrierOperation},
+        'VetClickLab system', ${ids.carrierOperation},
         'carrier_registration_reconciled')`;
     await expectRejected("cross-kind resolution is rejected", () =>
       appSystem(

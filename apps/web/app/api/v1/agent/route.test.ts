@@ -114,7 +114,7 @@ const PRACTICE_ID = "00000000-0000-0000-0000-000000000001";
 const API_KEY_ID = "key-1";
 
 function request(body: Record<string, unknown>) {
-  return new Request("https://openvpm.test/api/v1/agent", {
+  return new Request("https://vetclicklab.test/api/v1/agent", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
@@ -122,7 +122,7 @@ function request(body: Record<string, unknown>) {
 }
 
 function oversizedRequest() {
-  return new Request("https://openvpm.test/api/v1/agent", {
+  return new Request("https://vetclicklab.test/api/v1/agent", {
     method: "POST",
     headers: {
       "content-length": String(JSON_REQUEST_BODY_MAX_BYTES + 1),

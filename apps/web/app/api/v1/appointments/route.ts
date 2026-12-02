@@ -44,7 +44,7 @@ import {
   AppointmentCreateSchema,
   fromApiAppointmentCreate,
   toApiAppointment,
-} from "@/lib/compat/openvpm";
+} from "@/lib/compat/v1";
 import {
   conflictMessage,
   detectConflicts,

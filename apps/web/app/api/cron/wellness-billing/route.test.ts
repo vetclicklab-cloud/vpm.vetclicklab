@@ -93,7 +93,7 @@ describe("wellness billing cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/wellness-billing")
+      new Request("https://vetclicklab.test/api/cron/wellness-billing")
     );
 
     expect(response.status).toBe(401);
@@ -109,7 +109,7 @@ describe("wellness billing cron", () => {
     ]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/wellness-billing")
+      new Request("https://vetclicklab.test/api/cron/wellness-billing")
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -172,7 +172,7 @@ describe("wellness billing cron", () => {
     ]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/wellness-billing")
+      new Request("https://vetclicklab.test/api/cron/wellness-billing")
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -219,7 +219,7 @@ describe("wellness billing cron", () => {
       .mockRejectedValueOnce(new Error("database timeout"));
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/wellness-billing")
+      new Request("https://vetclicklab.test/api/cron/wellness-billing")
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -254,7 +254,7 @@ describe("wellness billing cron", () => {
     mocks.withSystem.mockRejectedValueOnce(new Error("connection refused"));
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/wellness-billing")
+      new Request("https://vetclicklab.test/api/cron/wellness-billing")
     );
 
     expect(response.status).toBe(500);

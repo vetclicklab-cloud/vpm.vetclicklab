@@ -118,14 +118,14 @@ describe("settings security stale target safety", () => {
 
     await expect(
       webhooks.create({
-        url: "https://example.com/openvpm",
+        url: "https://example.com/vetclicklab",
         events: ["appointment.created", "appointment.created"],
       })
     ).rejects.toMatchObject({ code: "BAD_REQUEST" });
 
     await expect(
       webhooks.create({
-        url: "https://example.com/openvpm",
+        url: "https://example.com/vetclicklab",
         events: Array.from(
           { length: WEBHOOK_EVENT_MAX_COUNT + 1 },
           (): "appointment.created" => "appointment.created"
@@ -142,7 +142,7 @@ describe("settings security stale target safety", () => {
 
     await expect(
       webhooks.create({
-        url: "ftp://example.com/openvpm",
+        url: "ftp://example.com/vetclicklab",
         events: ["appointment.created"],
       })
     ).rejects.toMatchObject({ code: "BAD_REQUEST" });
@@ -163,7 +163,7 @@ describe("settings security stale target safety", () => {
       insertedRows: [
         {
           id: WEBHOOK_ID,
-          url: "https://example.com/openvpm",
+          url: "https://example.com/vetclicklab",
           events: ["appointment.created"],
           active: true,
           createdAt: new Date("2026-06-29T12:00:00.000Z"),
@@ -173,13 +173,13 @@ describe("settings security stale target safety", () => {
 
     await expect(
       webhooksRouter.createCaller(callerContext(db)).create({
-        url: " https://example.com/openvpm ",
+        url: " https://example.com/vetclicklab ",
         events: ["appointment.created"],
       })
     ).resolves.toMatchObject({ secret: expect.any(String) });
 
     expect(insertValues).toHaveBeenCalledWith(
-      expect.objectContaining({ url: "https://example.com/openvpm" })
+      expect.objectContaining({ url: "https://example.com/vetclicklab" })
     );
   });
 
@@ -191,7 +191,7 @@ describe("settings security stale target safety", () => {
         {
           id: WEBHOOK_ID,
           practiceId: PRACTICE_ID,
-          url: "https://example.com/openvpm",
+          url: "https://example.com/vetclicklab",
           events: ["appointment.created"],
           active: true,
           secret: "stored-webhook-secret",
@@ -203,13 +203,13 @@ describe("settings security stale target safety", () => {
     });
 
     const result = await webhooksRouter.createCaller(callerContext(db)).create({
-      url: "https://example.com/openvpm",
+      url: "https://example.com/vetclicklab",
       events: ["appointment.created"],
     });
 
     expect(result).toEqual({
       id: WEBHOOK_ID,
-      url: "https://example.com/openvpm",
+      url: "https://example.com/vetclicklab",
       events: ["appointment.created"],
       active: true,
       createdAt,
@@ -233,7 +233,7 @@ describe("settings security stale target safety", () => {
 
     await expect(
       webhooks.create({
-        url: "https://example.com/openvpm",
+        url: "https://example.com/vetclicklab",
         events: ["appointment.created"],
       })
     ).rejects.toMatchObject({
@@ -404,7 +404,7 @@ describe("settings security stale target safety", () => {
       updatedRows: [
         {
           id: WEBHOOK_ID,
-          url: "https://example.com/openvpm",
+          url: "https://example.com/vetclicklab",
           events: ["appointment.created"],
           active: false,
           secret: "stored-webhook-secret",
@@ -417,7 +417,7 @@ describe("settings security stale target safety", () => {
       webhooksRouter.createCaller(callerContext(db)).toggle({ id: WEBHOOK_ID })
     ).resolves.toEqual({
       id: WEBHOOK_ID,
-      url: "https://example.com/openvpm",
+      url: "https://example.com/vetclicklab",
       events: ["appointment.created"],
       active: false,
       createdAt,

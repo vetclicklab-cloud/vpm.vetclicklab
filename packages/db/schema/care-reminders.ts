@@ -29,7 +29,7 @@ export const careReminderStatusEnum = pgEnum("care_reminder_status", [
  * row never sends email or SMS and never creates client consent evidence.
  *
  * Imported reminders retain source-scoped identity and a payload fingerprint
- * so retries converge without attributing historical work to an OpenVPM user.
+ * so retries converge without attributing historical work to a VetClickLab user.
  */
 export const careReminders = pgTable(
   "care_reminders",

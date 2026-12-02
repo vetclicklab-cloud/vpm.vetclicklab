@@ -28,7 +28,7 @@ function nonBlankEnv(name: string): string | undefined {
   return value ? value : undefined;
 }
 
-export function openvpmBrand(): Brand {
+export function vetclicklabBrand(): Brand {
   return {
     name: "VetClickLab",
     companyName: nonBlankEnv("EMAIL_COMPANY_NAME") ?? "VetClickLab",

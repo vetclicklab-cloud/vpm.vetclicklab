@@ -32,7 +32,7 @@ describe("conversion reconciliation cron", () => {
   it("requires cron authorization", async () => {
     mocks.cronAuthError.mockReturnValueOnce(new Response(null, { status: 401 }));
 
-    const response = await GET(new Request("https://openvpm.test/api/cron/conversion-reconcile"));
+    const response = await GET(new Request("https://vetclicklab.test/api/cron/conversion-reconcile"));
 
     expect(response.status).toBe(401);
     expect(mocks.reconcileConversionMilestones).not.toHaveBeenCalled();
@@ -51,7 +51,7 @@ describe("conversion reconciliation cron", () => {
       missingFunnelIdHistoricalUnknown: 15,
     });
 
-    const response = await GET(new Request("https://openvpm.test/api/cron/conversion-reconcile"));
+    const response = await GET(new Request("https://vetclicklab.test/api/cron/conversion-reconcile"));
 
     await expect(response.json()).resolves.toEqual({
       ok: true,
@@ -82,7 +82,7 @@ describe("conversion reconciliation cron", () => {
       new Error("query failed"),
     );
 
-    const response = await GET(new Request("https://openvpm.test/api/cron/conversion-reconcile"));
+    const response = await GET(new Request("https://vetclicklab.test/api/cron/conversion-reconcile"));
 
     expect(response.status).toBe(500);
     expect(mocks.alertOps).toHaveBeenCalledWith(

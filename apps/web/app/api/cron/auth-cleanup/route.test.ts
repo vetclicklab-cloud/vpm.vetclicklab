@@ -54,7 +54,7 @@ describe("auth cleanup cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/auth-cleanup")
+      new Request("https://vetclicklab.test/api/cron/auth-cleanup")
     );
 
     expect(response.status).toBe(401);
@@ -64,7 +64,7 @@ describe("auth cleanup cron", () => {
 
   it("deletes expired auth artifacts and reports heartbeat metrics", async () => {
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/auth-cleanup")
+      new Request("https://vetclicklab.test/api/cron/auth-cleanup")
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -96,7 +96,7 @@ describe("auth cleanup cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/auth-cleanup")
+      new Request("https://vetclicklab.test/api/cron/auth-cleanup")
     );
 
     expect(response.status).toBe(500);

@@ -236,7 +236,7 @@ export const historicalAppointments = pgTable(
 
 /**
  * Source-attributed medication history. It is visible to clinical staff but
- * cannot dispense stock, authorize a refill, or become an active OpenVPM
+ * cannot dispense stock, authorize a refill, or become an active VetClickLab
  * prescription without a separate clinician-authored workflow.
  */
 export const externalPrescriptions = pgTable(

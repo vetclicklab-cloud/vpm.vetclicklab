@@ -117,7 +117,7 @@ const { POST } = await import("./route");
 const TOKEN = "cd".repeat(32);
 
 function request(token: unknown = TOKEN) {
-  return new Request("https://openvpm.test/api/sign/receipt", {
+  return new Request("https://vetclicklab.test/api/sign/receipt", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ receiptToken: token }),

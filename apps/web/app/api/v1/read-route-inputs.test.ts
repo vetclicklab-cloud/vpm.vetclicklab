@@ -46,7 +46,7 @@ const VALID_ID = "00000000-0000-0000-0000-000000000002";
 const ACTIVE_PRACTICE = [{ id: PRACTICE_ID }];
 
 function request(path: string) {
-  return new Request(`https://openvpm.test${path}`, {
+  return new Request(`https://vetclicklab.test${path}`, {
     headers: { authorization: "Bearer ovpm_valid0000000000000000000000000" },
   });
 }

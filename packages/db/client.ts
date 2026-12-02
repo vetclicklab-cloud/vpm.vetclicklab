@@ -15,7 +15,7 @@ declare global {
   // Reuse the same pool across Next dev/HMR module reloads. Without this, each
   // compiled route can leave an idle postgres-js pool behind until Postgres hits
   // its connection cap during browser dogfood runs.
-  var __openpimsDb: CachedDb | undefined;
+  var __vetclicklabDb: CachedDb | undefined;
 }
 
 let _db: DbClient | null = null;
@@ -63,13 +63,13 @@ function getDb(): DbClient {
   const url = getConnectionString();
 
   if (process.env.NODE_ENV !== "production") {
-    const cached = globalThis.__openpimsDb;
+    const cached = globalThis.__vetclicklabDb;
     if (cached?.url === url) {
       return cached.db;
     }
 
     const next = createDb(url);
-    globalThis.__openpimsDb = next;
+    globalThis.__vetclicklabDb = next;
     return next.db;
   }
 

@@ -145,7 +145,7 @@ describe("billing lifecycle cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/billing-lifecycle"),
+      new Request("https://vetclicklab.test/api/cron/billing-lifecycle"),
     );
 
     expect(response.status).toBe(401);
@@ -158,7 +158,7 @@ describe("billing lifecycle cron", () => {
     mocks.billingEnforced.mockReturnValueOnce(false);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/billing-lifecycle"),
+      new Request("https://vetclicklab.test/api/cron/billing-lifecycle"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -190,7 +190,7 @@ describe("billing lifecycle cron", () => {
     mocks.selectResults.push([practice()]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/billing-lifecycle"),
+      new Request("https://vetclicklab.test/api/cron/billing-lifecycle"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -250,7 +250,7 @@ describe("billing lifecycle cron", () => {
     ]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/billing-lifecycle"),
+      new Request("https://vetclicklab.test/api/cron/billing-lifecycle"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -279,7 +279,7 @@ describe("billing lifecycle cron", () => {
     mocks.selectResults.push([practice({ email: " Owner@Example.COM " })]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/billing-lifecycle"),
+      new Request("https://vetclicklab.test/api/cron/billing-lifecycle"),
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -307,7 +307,7 @@ describe("billing lifecycle cron", () => {
     ]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/billing-lifecycle"),
+      new Request("https://vetclicklab.test/api/cron/billing-lifecycle"),
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -331,7 +331,7 @@ describe("billing lifecycle cron", () => {
     ]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/billing-lifecycle"),
+      new Request("https://vetclicklab.test/api/cron/billing-lifecycle"),
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -349,7 +349,7 @@ describe("billing lifecycle cron", () => {
     ]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/billing-lifecycle"),
+      new Request("https://vetclicklab.test/api/cron/billing-lifecycle"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -369,7 +369,7 @@ describe("billing lifecycle cron", () => {
     ]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/billing-lifecycle"),
+      new Request("https://vetclicklab.test/api/cron/billing-lifecycle"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -391,7 +391,7 @@ describe("billing lifecycle cron", () => {
     });
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/billing-lifecycle"),
+      new Request("https://vetclicklab.test/api/cron/billing-lifecycle"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -413,7 +413,7 @@ describe("billing lifecycle cron", () => {
     });
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/billing-lifecycle"),
+      new Request("https://vetclicklab.test/api/cron/billing-lifecycle"),
     );
 
     await expect(response.json()).resolves.toEqual({

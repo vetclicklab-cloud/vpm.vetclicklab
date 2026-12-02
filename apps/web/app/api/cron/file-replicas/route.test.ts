@@ -38,7 +38,7 @@ vi.mock("@/lib/file-replication", () => ({
 const { GET } = await import("./route");
 
 const request = () =>
-  new Request("https://openvpm.test/api/cron/file-replicas");
+  new Request("https://vetclicklab.test/api/cron/file-replicas");
 
 afterEach(() => {
   vi.clearAllMocks();

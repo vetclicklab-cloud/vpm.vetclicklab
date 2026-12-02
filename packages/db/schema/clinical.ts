@@ -100,7 +100,7 @@ export const soapNotes = pgTable(
     assessment: text("assessment"),
     plan: text("plan"),
     // True for notes brought in by a migration import. Historical records have
-    // no OpenVPM author, so authorId holds the importing admin; this flag lets
+    // no VetClickLab author, so authorId holds the importing admin; this flag lets
     // the record show "Imported" instead of implying that admin wrote the note.
     imported: boolean("imported").notNull().default(false),
     // Import-only content identity. Clinic-authored notes keep this null so

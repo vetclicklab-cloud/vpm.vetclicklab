@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandBadge } from "@/components/brand/brand-mark";
-import { openvpmBrand } from "@vetclicklab/email";
+import { vetclicklabBrand } from "@vetclicklab/email";
 import {
   isStopReason,
   STOP_REASON_LABELS,
@@ -44,7 +44,7 @@ export default async function StopReasonPage({
   const preselected = param(params.reason);
   const saved = param(params.saved);
   const valid = verifyStopReasonToken(token) != null;
-  const supportEmail = openvpmBrand().supportEmail;
+  const supportEmail = vetclicklabBrand().supportEmail;
 
   return (
     <main

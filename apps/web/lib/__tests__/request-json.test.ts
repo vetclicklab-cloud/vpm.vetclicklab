@@ -7,7 +7,7 @@ import {
 } from "../request-json";
 
 function jsonRequest(body: string, headers: HeadersInit = {}) {
-  return new Request("https://openvpm.test/api/example", {
+  return new Request("https://vetclicklab.test/api/example", {
     method: "POST",
     headers: {
       "content-type": "application/json",
@@ -46,7 +46,7 @@ describe("capped JSON request reader", () => {
   it("reads raw text up to the byte cap", async () => {
     await expect(
       readRequestTextWithLimit(
-        new Request("https://openvpm.test/api/example", {
+        new Request("https://vetclicklab.test/api/example", {
           method: "POST",
           body: "plain webhook body",
         }),
@@ -58,7 +58,7 @@ describe("capped JSON request reader", () => {
   it("rejects oversized raw text while reading the stream", async () => {
     await expect(
       readRequestTextWithLimit(
-        new Request("https://openvpm.test/api/example", {
+        new Request("https://vetclicklab.test/api/example", {
           method: "POST",
           body: "abcdef",
         }),

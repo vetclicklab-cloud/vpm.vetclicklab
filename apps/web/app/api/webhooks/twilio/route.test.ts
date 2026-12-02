@@ -26,7 +26,7 @@ const { MESSAGING_WEBHOOK_BODY_MAX_BYTES } =
   await import("@/lib/messaging-webhook-limits");
 
 function request(params: Record<string, string>, signature = "signature") {
-  return new Request("https://openvpm.test/api/webhooks/twilio", {
+  return new Request("https://vetclicklab.test/api/webhooks/twilio", {
     method: "POST",
     headers: {
       "content-type": "application/x-www-form-urlencoded",
@@ -52,7 +52,7 @@ afterEach(() => {
 describe("Twilio durable webhook intake", () => {
   it("rejects oversized payloads before signature verification or persistence", async () => {
     const response = await POST(
-      new Request("https://openvpm.test/api/webhooks/twilio", {
+      new Request("https://vetclicklab.test/api/webhooks/twilio", {
         method: "POST",
         headers: {
           "content-length": String(MESSAGING_WEBHOOK_BODY_MAX_BYTES + 1),

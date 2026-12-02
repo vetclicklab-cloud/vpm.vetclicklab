@@ -14,8 +14,8 @@ const PRACTICE_ID = "33333333-3333-4333-8333-333333333331";
 
 runDatabaseIntegration("treatment-plan exact timestamp finalization", () => {
   afterAll(async () => {
-    await globalThis.__openpimsDb?.client.end();
-    globalThis.__openpimsDb = undefined;
+    await globalThis.__vetclicklabDb?.client.end();
+    globalThis.__vetclicklabDb = undefined;
   });
 
   it("copies the database timestamp without a JavaScript millisecond round-trip", async () => {

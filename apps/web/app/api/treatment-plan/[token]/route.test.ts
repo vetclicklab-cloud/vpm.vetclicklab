@@ -58,7 +58,7 @@ vi.mock("@/lib/billing/plans", () => ({
   billingEnforced: () => false,
   hasHostedFullAccess: () => true,
 }));
-vi.mock("@/lib/app-url", () => ({ appBaseUrl: () => "https://openvpm.test" }));
+vi.mock("@/lib/app-url", () => ({ appBaseUrl: () => "https://vetclicklab.test" }));
 vi.mock("@/lib/treatment-plan-presentations/policy", async (importOriginal) => {
   const actual =
     await importOriginal<
@@ -112,14 +112,14 @@ function session(status: "pending" | "awaiting_signature" | "completed") {
 
 function callGet(token = TOKEN) {
   return GET(
-    new Request(`https://openvpm.test/api/treatment-plan/${token}`) as never,
+    new Request(`https://vetclicklab.test/api/treatment-plan/${token}`) as never,
     { params: Promise.resolve({ token }) },
   );
 }
 
 function callPost(body: unknown) {
   return POST(
-    new Request(`https://openvpm.test/api/treatment-plan/${TOKEN}`, {
+    new Request(`https://vetclicklab.test/api/treatment-plan/${TOKEN}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -234,7 +234,7 @@ describe("public treatment-plan capability route", () => {
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toEqual({
       status: "awaiting_signature",
-      signUrl: `https://openvpm.test/sign/${deriveTreatmentPlanConsentToken(TOKEN)}`,
+      signUrl: `https://vetclicklab.test/sign/${deriveTreatmentPlanConsentToken(TOKEN)}`,
     });
     expect(mocks.withTenant).not.toHaveBeenCalled();
   });
