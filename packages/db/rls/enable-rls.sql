@@ -1,4 +1,4 @@
--- OpenVPM — Postgres Row-Level Security (defense-in-depth multi-tenant isolation)
+-- VetClickLab — Postgres Row-Level Security (defense-in-depth multi-tenant isolation)
 -- ============================================================================
 -- These policies are a SECOND guard behind the app-layer practiceId filters.
 -- They key off the `app.current_practice_id` GUC the app sets per request
@@ -598,7 +598,7 @@ CREATE POLICY system_only ON demo_accesses
   USING (app_rls_bypass())
   WITH CHECK (app_rls_bypass());
 
--- OpenVPM's own optional-email preferences are global recipient state. Clinic
+-- VetClickLab's own optional-email preferences are global recipient state. Clinic
 -- sessions may manage them only through server routes running in explicit
 -- system context; hashes and audit evidence are never tenant-readable
 -- directly. The identity key record and event history are append-only to the

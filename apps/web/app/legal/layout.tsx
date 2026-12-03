@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { BrandMark } from "@/components/brand/brand-mark";
 
 export const metadata: Metadata = {
-  title: "Legal - OpenVPM",
-  description: "OpenVPM terms of service and privacy policy",
+  title: "Legal - VetClickLab",
+  description: "VetClickLab terms of service and privacy policy",
 };
 
 export default function LegalLayout({
@@ -15,8 +16,14 @@ export default function LegalLayout({
     <div className="min-h-screen bg-surface">
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
-          <Link href="/" className="font-heading text-lg font-semibold">
-            OpenVPM
+          <Link
+            href="/"
+            className="flex items-center gap-2 font-heading text-lg font-semibold"
+          >
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-brand-foreground">
+              <BrandMark className="h-4 w-4" />
+            </span>
+            VetClickLab
           </Link>
           <nav className="flex gap-4 text-sm text-muted-foreground">
             <Link href="/legal/terms" className="hover:text-foreground">
