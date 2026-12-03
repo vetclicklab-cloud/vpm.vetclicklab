@@ -44,6 +44,8 @@ the new site yet.
 
 - [Give every client a portal](client-portal.md). Pet parents see visits and
   bills without calling you.
+- [Booking form on your own website](website-booking-form.md). Clients pick
+  a free time on your site and the request lands on your schedule.
 
 ## Your schedule and your data
 

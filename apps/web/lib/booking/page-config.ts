@@ -23,6 +23,31 @@ export const BOOKING_SLUG_MAX_LENGTH = 64;
 export const BOOKING_SLUG_RE = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
 export const BOOKING_REASON_MAX_LENGTH = 1000;
 export const BOOKING_WELCOME_MAX_LENGTH = 500;
+export const BOOKING_WEBSITE_ORIGINS_MAX = 5;
+
+/**
+ * Turn a website address into the origin a browser sends ("https://www.x.com").
+ * Only https is accepted, except plain http on this machine for local testing.
+ * Returns null for anything else.
+ */
+export function normalizeWebsiteOrigin(value: string): string | null {
+  let url: URL;
+  try {
+    url = new URL(value.trim());
+  } catch {
+    return null;
+  }
+  const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+  if (url.protocol !== "https:" && !(url.protocol === "http:" && local)) {
+    return null;
+  }
+  if (url.username || url.password) return null;
+  return url.origin;
+}
+
+function uniqueOrigins(origins: string[]): string[] {
+  return [...new Set(origins)].slice(0, BOOKING_WEBSITE_ORIGINS_MAX);
+}
 
 /** Slugs that collide with app routes or invite abuse. */
 export const RESERVED_BOOKING_SLUGS = new Set([
@@ -190,6 +215,16 @@ const configReadSchema = z.object({
     .string()
     .regex(/^#[0-9a-fA-F]{6}$/)
     .catch("#0f766e"),
+  /** Websites whose own booking form may call the public booking API. */
+  websiteOrigins: z
+    .array(z.string())
+    .catch([])
+    .default([])
+    .transform((values) =>
+      uniqueOrigins(
+        values.flatMap((value) => normalizeWebsiteOrigin(value) ?? []),
+      ),
+    ),
 });
 
 const configWriteSchema = z
@@ -223,6 +258,26 @@ const configWriteSchema = z
       .string()
       .regex(/^#[0-9a-fA-F]{6}$/)
       .default("#0f766e"),
+    websiteOrigins: z
+      .array(z.string().trim().max(255))
+      .max(BOOKING_WEBSITE_ORIGINS_MAX)
+      .default([])
+      .transform((values, ctx) => {
+        const origins: string[] = [];
+        for (const value of values) {
+          if (!value) continue;
+          const origin = normalizeWebsiteOrigin(value);
+          if (!origin) {
+            ctx.addIssue({
+              code: "custom",
+              message: `"${value.slice(0, 80)}" is not a website address. Use the full address, like https://www.yourclinic.com.`,
+            });
+            return z.NEVER;
+          }
+          origins.push(origin);
+        }
+        return uniqueOrigins(origins);
+      }),
   })
   .strict();
 
@@ -238,6 +293,7 @@ export const DEFAULT_BOOKING_PAGE_CONFIG: BookingPageConfig = {
   welcomeText: "",
   intakeFieldKeys: DEFAULT_PREVISIT_INTAKE_FIELD_KEYS,
   accentColor: "#0f766e",
+  websiteOrigins: [],
 };
 
 /** Tolerant parse: unknown/invalid fields fall back to defaults, never throws. */

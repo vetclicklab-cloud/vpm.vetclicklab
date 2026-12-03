@@ -227,3 +227,47 @@ describe("booking window and lead time", () => {
     ).toBe(now.toISOString());
   });
 });
+
+describe("website origins for the public booking API", () => {
+  it("stores each website as the origin a browser sends", () => {
+    expect(
+      bookingPageConfigInput.parse({
+        websiteOrigins: [
+          "https://www.happypaws.test/book-online",
+          "https://www.happypaws.test",
+          "http://localhost:3001",
+          "",
+        ],
+      }).websiteOrigins,
+    ).toEqual(["https://www.happypaws.test", "http://localhost:3001"]);
+  });
+
+  it("rejects plain http sites, non-addresses and too many entries on save", () => {
+    expect(() =>
+      bookingPageConfigInput.parse({ websiteOrigins: ["http://happypaws.test"] }),
+    ).toThrow(/not a website address/);
+    expect(() =>
+      bookingPageConfigInput.parse({ websiteOrigins: ["happypaws"] }),
+    ).toThrow(/not a website address/);
+    expect(() =>
+      bookingPageConfigInput.parse({
+        websiteOrigins: Array.from(
+          { length: 6 },
+          (_, i) => `https://site${i}.test`,
+        ),
+      }),
+    ).toThrow();
+  });
+
+  it("drops unusable stored values instead of failing the page", () => {
+    expect(
+      parseBookingPageConfig({
+        websiteOrigins: ["ftp://x.test", "https://ok.test/", 42],
+      }).websiteOrigins,
+    ).toEqual([]);
+    expect(
+      parseBookingPageConfig({ websiteOrigins: ["ftp://x.test", "https://ok.test/"] })
+        .websiteOrigins,
+    ).toEqual(["https://ok.test"]);
+  });
+});

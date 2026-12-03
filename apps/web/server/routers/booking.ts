@@ -17,7 +17,9 @@ import {
   communications,
   locations,
 } from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import { rateLimit } from "@/lib/rate-limit";
+import { withSystem } from "@/lib/tenant-db";
 import { dateInputTimeUtcInstant } from "@/lib/date-input";
 import {
   appointmentCreatedWebhookPayload,
@@ -179,6 +181,25 @@ async function getLivePage(db: any, slug: string) {
     practice: row.practice,
     config: parseBookingPageConfig(row.page.config),
   };
+}
+
+/**
+ * Websites a clinic lets call its public booking API from a browser. Empty
+ * when the page is unknown or unpublished, so no origin is ever allowed.
+ */
+export async function publicBookingWebsiteOrigins(
+  database: Database,
+  slug: string,
+): Promise<string[]> {
+  return withSystem(database, async (tx) => {
+    try {
+      return (await getLivePage(tx, slug.trim().toLowerCase())).config
+        .websiteOrigins;
+    } catch (error) {
+      if (error instanceof TRPCError && error.code === "NOT_FOUND") return [];
+      throw error;
+    }
+  });
 }
 
 /** Public booking is a hosted feature: paused/lapsed practices don't take bookings. */
