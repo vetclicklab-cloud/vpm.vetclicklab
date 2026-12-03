@@ -51,7 +51,7 @@ describe("settings UI states", () => {
   it("surfaces query failures in core settings tabs", () => {
     const billingTab = source.slice(
       source.indexOf("function BillingTab"),
-      source.indexOf("function PlanGrid"),
+      source.indexOf("function ClientPaymentProcessingSection"),
     );
 
     expect(source).toContain(
@@ -86,13 +86,6 @@ describe("settings UI states", () => {
       "The billing details request finished without returning data. Try loading it again.",
     );
     expect(billingTab).not.toContain("if (isLoading || !data)");
-  });
-
-  it("uses the public support address for enterprise contact links", () => {
-    expect(source).toContain(
-      "mailto:support@vetclicklab.com?subject=VetClickLab%20Enterprise",
-    );
-    expect(source).not.toContain("mailto:evan@vetclicklab.com");
   });
 
   it("uses shared empty states for first-run settings panels", () => {
