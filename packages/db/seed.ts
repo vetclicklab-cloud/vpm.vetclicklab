@@ -1774,7 +1774,7 @@ async function seed() {
     const owner = insertedClients[patientsData[insertedPatients.indexOf(patientByName("Cooper", "canine"))]!.clientIdx]!;
     await db
       .update(clients)
-      .set({ email: "michael.rossi@openvpm.com" })
+      .set({ email: "michael.rossi@example.com" })
       .where(eq(clients.id, owner.id));
     console.log("Docs capture: one recall contact made sendable");
   }

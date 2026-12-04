@@ -9,11 +9,23 @@ describe("legal pages", () => {
     expect(terms).toContain("Terms of Service");
     expect(terms).toContain("Your data belongs to you");
     expect(terms).toContain("not a veterinarian");
-    expect(terms).toContain("hello@openvpm.com");
+    expect(terms).toContain("hello@vetclicklab.com");
     expect(privacy).toContain("Privacy Policy");
     expect(privacy).toContain("We do not sell personal data");
     expect(privacy).toContain("row-level security");
-    expect(privacy).toContain("hello@openvpm.com");
+    expect(privacy).toContain("hello@vetclicklab.com");
+  });
+
+  it("names VetClickLab, not the upstream project, on every legal page", () => {
+    for (const file of [
+      "app/legal/layout.tsx",
+      "app/legal/terms/page.tsx",
+      "app/legal/privacy/page.tsx",
+    ]) {
+      const source = readFileSync(file, "utf8");
+      expect(source, file).toContain("VetClickLab");
+      expect(source, file).not.toMatch(/openvpm/i);
+    }
   });
 
   it("links the terms from signup and privacy from the portal", () => {
