@@ -20,6 +20,8 @@ import {
   isValidBookingSlug,
   BOOKING_SLUG_MAX_LENGTH,
   BOOKING_WELCOME_MAX_LENGTH,
+  BOOKING_WEBSITE_ORIGINS_MAX,
+  normalizeWebsiteOrigin,
   type BookingPageConfig,
   type BookingWeeklyHours,
 } from "@/lib/booking/page-config";
@@ -72,7 +74,8 @@ export function BookingTab() {
     DEFAULT_BOOKING_PAGE_CONFIG
   );
   const [loadedFromServer, setLoadedFromServer] = useState(false);
-  const [copied, setCopied] = useState<"link" | "embed" | null>(null);
+  const [copied, setCopied] = useState<"link" | "embed" | "api" | null>(null);
+  const [websiteText, setWebsiteText] = useState("");
 
   useEffect(() => {
     if (!myPage.data || loadedFromServer) return;
@@ -81,6 +84,7 @@ export function BookingTab() {
       setSlug(myPage.data.page.slug);
       setPublished(myPage.data.page.published);
       setConfig(myPage.data.page.config);
+      setWebsiteText(myPage.data.page.config.websiteOrigins.join("\n"));
     } else {
       setSlug(myPage.data.suggestedSlug);
     }
@@ -97,6 +101,7 @@ export function BookingTab() {
     typeof window !== "undefined" ? window.location.origin : "";
   const pageUrl = `${origin}/book/${slug}`;
   const embedSnippet = `<a href="${pageUrl}">Request an appointment</a>`;
+  const apiUrl = `${origin}/api/public/booking/${slug}`;
   const isLive = Boolean(myPage.data?.page?.published);
   const liveUrl = myPage.data?.page
     ? `${origin}/book/${myPage.data.page.slug}`
@@ -134,7 +139,7 @@ export function BookingTab() {
     });
   }
 
-  async function copyText(text: string, which: "link" | "embed") {
+  async function copyText(text: string, which: "link" | "embed" | "api") {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(which);
@@ -154,9 +159,26 @@ export function BookingTab() {
       toast.error(message);
       return;
     }
+    const websiteLines = websiteText
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
+    const badWebsite = websiteLines.find((line) => !normalizeWebsiteOrigin(line));
+    if (badWebsite || websiteLines.length > BOOKING_WEBSITE_ORIGINS_MAX) {
+      const message = badWebsite
+        ? `"${badWebsite}" is not a website address. Use the full address, like https://www.yourclinic.com.`
+        : `List at most ${BOOKING_WEBSITE_ORIGINS_MAX} websites.`;
+      setPublishError(message);
+      toast.error(message);
+      return;
+    }
     setPublishError(null);
     setPublished(nextPublished);
-    save.mutate({ slug, published: nextPublished, config });
+    save.mutate({
+      slug,
+      published: nextPublished,
+      config: { ...config, websiteOrigins: websiteLines },
+    });
   }
 
   if (myPage.isLoading || types.isLoading) {
@@ -493,6 +515,57 @@ export function BookingTab() {
           requested time, assigns a doctor and room as needed, and confirms it
           from the schedule.
         </p>
+      </div>
+
+      {/* Own website form */}
+      <div className="rounded-xl border border-gray-200 p-4 space-y-3">
+        <div>
+          <h3 className="text-sm font-semibold text-gray-900">
+            Your own website form
+          </h3>
+          <p className="text-xs text-gray-500 mt-0.5">
+            Using a custom booking form on your website? List the website
+            addresses it runs on, one per line. Only these sites can show your
+            free times and send requests from a visitor&apos;s browser.
+          </p>
+        </div>
+        <textarea
+          id="booking-website-origins"
+          aria-label="Website addresses allowed to use your booking form"
+          value={websiteText}
+          onChange={(e) => {
+            setPublishError(null);
+            setWebsiteText(e.target.value);
+          }}
+          rows={3}
+          placeholder="https://www.yourclinic.com"
+          className={`${inputClass} resize-y font-mono text-xs`}
+        />
+        {isLive && (
+          <div className="space-y-1.5">
+            <p className="text-xs text-gray-500">
+              Booking address for your web developer:
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <code className="break-all rounded bg-gray-50 px-2 py-1 text-xs text-gray-700">
+                {apiUrl}
+              </code>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => copyText(apiUrl, "api")}
+              >
+                {copied === "api" ? (
+                  <Check className="h-3.5 w-3.5 mr-1.5" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5 mr-1.5" />
+                )}
+                Copy
+              </Button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Look and feel */}
