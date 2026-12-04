@@ -106,9 +106,9 @@ function hostedStorageEnvCheck(): { ok: boolean; detail: string } {
   );
 }
 
+const HOSTED_RESEND_ENV_NAMES = ["RESEND_API_KEY", "RESEND_WEBHOOK_SECRET"];
+const HOSTED_SMTP_ENV_NAMES = ["SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD"];
 const HOSTED_EMAIL_ENV_NAMES = [
-  "RESEND_API_KEY",
-  "RESEND_WEBHOOK_SECRET",
   "EMAIL_PREFERENCE_IDENTITY_SECRET",
   "EMAIL_PREFERENCE_SIGNING_SECRET",
   "EMAIL_PREFERENCE_BASE_URL",
@@ -182,7 +182,12 @@ function hostedEnvCheck(
 }
 
 async function hostedEmailCheck(): Promise<{ ok: boolean; detail: string }> {
-  const missing = HOSTED_EMAIL_ENV_NAMES.filter((name) => !configured(name));
+  const providerEnvNames = configured("SMTP_HOST")
+    ? HOSTED_SMTP_ENV_NAMES
+    : HOSTED_RESEND_ENV_NAMES;
+  const missing = [...providerEnvNames, ...HOSTED_EMAIL_ENV_NAMES].filter(
+    (name) => !configured(name),
+  );
   const requiredSecrets = [
     "EMAIL_PREFERENCE_IDENTITY_SECRET",
     "EMAIL_PREFERENCE_SIGNING_SECRET",

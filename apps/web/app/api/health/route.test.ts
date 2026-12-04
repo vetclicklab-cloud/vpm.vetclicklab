@@ -939,6 +939,26 @@ describe("health route", () => {
     expect(JSON.stringify(json)).not.toContain("RESEND_WEBHOOK_SECRET");
   });
 
+  it("accepts an SMTP mailbox in place of Resend for hosted email", async () => {
+    mocks.billingEnforced.mockReturnValue(true);
+    stubHostedRequiredEnvs();
+    vi.stubEnv("RESEND_API_KEY", "");
+    vi.stubEnv("RESEND_WEBHOOK_SECRET", "");
+    vi.stubEnv("SMTP_HOST", "smtp.zoho.com");
+    vi.stubEnv("SMTP_USER", "noreply@vetclicklab.com");
+    vi.stubEnv("SMTP_PASSWORD", "");
+
+    const missingPassword = await (await GET()).json();
+    expect(missingPassword.checks.hostedEmail).toEqual({
+      ok: false,
+      detail: "1 required hosted configuration value is missing",
+    });
+
+    vi.stubEnv("SMTP_PASSWORD", "app-password");
+    const ready = await (await GET()).json();
+    expect(ready.checks.hostedEmail.ok).toBe(true);
+  });
+
   it("requires a stable email preference identity secret", async () => {
     mocks.billingEnforced.mockReturnValue(true);
     stubHostedRequiredEnvs();

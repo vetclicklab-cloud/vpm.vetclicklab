@@ -1,3 +1,4 @@
+import nodemailer, { type Transporter } from "nodemailer";
 import { Resend } from "resend";
 import {
   vetclicklabBrand,
@@ -62,6 +63,152 @@ function getResend(): Resend | null {
   return resend;
 }
 
+// ---------------------------------------------------------------------------
+// SMTP (e.g. a Zoho Mail mailbox). Takes priority over Resend when configured.
+// ---------------------------------------------------------------------------
+interface SmtpConfig {
+  host: string;
+  port: number;
+  secure: boolean;
+  user: string;
+  password: string;
+}
+
+/** null: SMTP not in use. "incomplete": SMTP_HOST set but settings missing. */
+function smtpConfig(): SmtpConfig | "incomplete" | null {
+  const host = emailEnv("SMTP_HOST");
+  if (!host) return null;
+  const user = emailEnv("SMTP_USER");
+  const password = emailEnv("SMTP_PASSWORD");
+  const port = Number(emailEnv("SMTP_PORT") ?? "465");
+  if (!user || !password || !Number.isInteger(port) || port <= 0) {
+    return "incomplete";
+  }
+  const secureEnv = emailEnv("SMTP_SECURE");
+  return {
+    host,
+    port,
+    secure: secureEnv ? secureEnv === "true" : port === 465,
+    user,
+    password,
+  };
+}
+
+let smtpTransport: Transporter | null = null;
+
+function getSmtpTransport(config: SmtpConfig): Transporter {
+  smtpTransport ??= nodemailer.createTransport({
+    host: config.host,
+    port: config.port,
+    secure: config.secure,
+    auth: { user: config.user, pass: config.password },
+    connectionTimeout: EMAIL_SEND_TIMEOUT_MS,
+    greetingTimeout: EMAIL_SEND_TIMEOUT_MS,
+    socketTimeout: EMAIL_SEND_TIMEOUT_MS,
+  });
+  return smtpTransport;
+}
+
+/**
+ * Mailbox providers such as Zoho only send from the signed-in mailbox. Keep
+ * the display name, send from the mailbox address, and route replies to the
+ * address the caller asked for.
+ */
+function smtpSender(
+  from: string,
+  replyTo: string | undefined,
+  mailbox: string,
+): { from: string; replyTo?: string } {
+  const match = /^\s*(.*?)\s*<([^>]+)>\s*$/.exec(from);
+  const name = match ? match[1]!.replace(/^"|"$/g, "") : "";
+  const address = (match ? match[2]! : from).trim();
+  const sameMailbox = address.toLowerCase() === mailbox.toLowerCase();
+  return {
+    from: name ? `"${name.replace(/"/g, "")}" <${mailbox}>` : mailbox,
+    ...(replyTo
+      ? { replyTo }
+      : sameMailbox
+        ? {}
+        : { replyTo: address }),
+  };
+}
+
+async function dispatchSmtpEmail(
+  config: SmtpConfig,
+  options: EmailDispatchOptions,
+  from: string,
+  replyTo: string | undefined,
+): Promise<EmailProviderEvidence> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const sender = smtpSender(from, replyTo, config.user);
+    const info = await Promise.race([
+      getSmtpTransport(config).sendMail({
+        ...sender,
+        to: options.to,
+        subject: options.subject,
+        html: options.html,
+        ...(options.headers ? { headers: options.headers } : {}),
+      }),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(
+          () => reject(Object.assign(new Error(emailSendTimeoutMessage()), { code: "ETIMEOUT_RACE" })),
+          EMAIL_SEND_TIMEOUT_MS,
+        );
+      }),
+    ]);
+    const id = typeof info.messageId === "string" ? info.messageId.slice(0, 128) : "";
+    if (!id) {
+      return {
+        success: false,
+        provider: "smtp",
+        error: "Email provider response did not include a message id.",
+        outcome: "outcome_unknown",
+        failureCode: "missing_provider_id",
+      };
+    }
+    return { success: true, provider: "smtp", id, outcome: "accepted" };
+  } catch (err) {
+    const e = err as { code?: string; responseCode?: number; message?: string };
+    const message = e.message ?? "Unknown email error";
+    console.error(
+      "[Email] SMTP error:",
+      options.redactRecipientInLogs ? "auth verification provider error" : message,
+    );
+    // An SMTP reply code means the server answered and did not take the
+    // message. A failed connection means nothing was sent. Anything else
+    // (a dropped socket, a timeout) may have been accepted: never resend it.
+    if (typeof e.responseCode === "number") {
+      return {
+        success: false,
+        provider: "smtp",
+        error: message,
+        outcome: "definite_failure",
+        failureCode: "provider_rejected",
+      };
+    }
+    if (e.code === "ECONNECTION" || e.code === "EDNS") {
+      return {
+        success: false,
+        provider: "smtp",
+        error: message,
+        outcome: "definite_failure",
+        failureCode: "provider_unavailable",
+      };
+    }
+    const timedOut = e.code === "ETIMEOUT_RACE" || e.code === "ETIMEDOUT";
+    return {
+      success: false,
+      provider: "smtp",
+      error: timedOut ? emailSendTimeoutMessage() : message,
+      outcome: "outcome_unknown",
+      failureCode: timedOut ? "send_timeout" : "provider_exception",
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export const EMAIL_SEND_TIMEOUT_MS = 10_000;
 
 type ResendEmailSendOptions = NonNullable<
@@ -74,7 +221,7 @@ export type EmailProviderOutcome =
   | "accepted"
   | "definite_failure"
   | "outcome_unknown";
-export type EmailProvider = "resend" | "console";
+export type EmailProvider = "resend" | "smtp" | "console";
 
 export interface EmailProviderEvidence {
   success: boolean;
@@ -187,13 +334,25 @@ async function dispatchEmail(
   options: EmailDispatchOptions,
 ): Promise<EmailProviderEvidence> {
   const demoMode = emailDemoMode();
+  const from = defaultEmailFrom(options.from);
+  const replyTo = nonBlankEmailValue(options.replyTo);
+  const smtp = demoMode ? null : smtpConfig();
+  if (smtp === "incomplete") {
+    return {
+      success: false,
+      provider: "smtp",
+      error: "SMTP_HOST is set but SMTP_USER, SMTP_PASSWORD or SMTP_PORT is missing or invalid.",
+      outcome: "definite_failure",
+      failureCode: "provider_not_configured",
+    };
+  }
+  if (smtp) return dispatchSmtpEmail(smtp, options, from, replyTo);
+
   // Demo/QA environments must remain non-delivering even when Preview inherits
   // a real provider key from the hosted project configuration.
   const client = demoMode ? null : getResend();
   const provider: EmailProvider =
     client || (billingEnforced() && !demoMode) ? "resend" : "console";
-  const from = defaultEmailFrom(options.from);
-  const replyTo = nonBlankEmailValue(options.replyTo);
 
   if (!client) {
     if (billingEnforced() && !demoMode) {
@@ -341,6 +500,7 @@ async function dispatchEmail(
  */
 export function verificationEmailProvider(): EmailProvider {
   if (emailDemoMode()) return "console";
+  if (smtpConfig()) return "smtp";
   if (getResend()) return "resend";
   return billingEnforced() ? "resend" : "console";
 }

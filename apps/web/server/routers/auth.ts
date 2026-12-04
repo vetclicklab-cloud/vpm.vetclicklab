@@ -562,7 +562,7 @@ export const authRouter = createRouter({
             });
             response.verificationEmailProvider = result.provider;
             response.verificationEmailSent =
-              result.outcome === "accepted" && result.provider === "resend";
+              result.outcome === "accepted" && result.provider !== "console";
             response.verificationEmailPossiblySent =
               result.outcome === "outcome_unknown";
             response.verificationEmailPreviewed =

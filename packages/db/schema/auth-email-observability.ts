@@ -92,7 +92,7 @@ export const authEmailAttempts = pgTable(
     ),
     providerCheck: check(
       "auth_email_attempts_provider_check",
-      sql`${table.provider} in ('resend', 'console')`,
+      sql`${table.provider} in ('resend', 'smtp', 'console')`,
     ),
     outcomeShapeCheck: check(
       "auth_email_attempts_outcome_shape_check",
