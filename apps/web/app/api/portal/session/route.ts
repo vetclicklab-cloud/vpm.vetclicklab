@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { and, eq, gt, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
-import { clients, portalSessions, practices } from "@openpims/db";
-import { db } from "@openpims/db/client";
+import { clients, portalSessions, practices } from "@vetclicklab/db";
+import { db } from "@vetclicklab/db/client";
 import { withSystem } from "@/lib/tenant-db";
 import { readJsonRequestBody } from "@/lib/request-json";
 import { clientIpFromRequest } from "@/lib/request-ip";

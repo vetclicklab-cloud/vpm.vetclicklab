@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { eq, and, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { db } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
 import {
   appointments,
   clients,
@@ -10,7 +10,7 @@ import {
   invoices,
   patients,
   practices,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { createCheckoutSession } from "@/lib/stripe";
 import { withSystem } from "@/lib/tenant-db";
 import { billingEnforced, hasHostedFullAccess } from "@/lib/billing/plans";

@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { and, eq, isNull, sql } from "drizzle-orm";
-import { fileObjectReplicas, files, fileStorageEvents } from "@openpims/db";
-import { db } from "@openpims/db/client";
+import { fileObjectReplicas, files, fileStorageEvents } from "@vetclicklab/db";
+import { db } from "@vetclicklab/db/client";
 import { alertOps } from "@/lib/alerts";
 import { rowsFromExecute } from "@/lib/db/execute-rows";
 import {

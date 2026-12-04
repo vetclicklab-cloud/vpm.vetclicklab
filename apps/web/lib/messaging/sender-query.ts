@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { locationMessaging } from "@openpims/db";
+import { locationMessaging } from "@vetclicklab/db";
 
 export function hasNonBlankMessagingSender() {
   return sql`(

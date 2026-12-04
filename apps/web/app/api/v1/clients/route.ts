@@ -1,12 +1,12 @@
 import { eq, and, isNull, desc, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
-import { db } from "@openpims/db/client";
-import { clients } from "@openpims/db";
+import { db } from "@vetclicklab/db/client";
+import { clients } from "@vetclicklab/db";
 import { authenticateApiKey } from "@/lib/api-auth";
 import { withTenant } from "@/lib/tenant-db";
 import { withErrorHandling } from "@/lib/compat/shared/errors";
 import { parsePagination, paginated } from "@/lib/compat/shared/pagination";
-import { toApiClient } from "@/lib/compat/openvpm";
+import { toApiClient } from "@/lib/compat/v1";
 import { assertActivePractice } from "@/lib/compat/shared/active-practice";
 
 export const dynamic = "force-dynamic";

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getTableName } from "drizzle-orm";
 import { getTableConfig } from "drizzle-orm/pg-core";
-import { smsSendAttempts } from "@openpims/db";
+import { smsSendAttempts } from "@vetclicklab/db";
 
 const mocks = vi.hoisted(() => ({
   tx: {} as Record<string, unknown>,
@@ -20,7 +20,7 @@ const mocks = vi.hoisted(() => ({
   isQuietHours: vi.fn(() => false),
 }));
 
-vi.mock("@openpims/db/client", () => ({ db: {} }));
+vi.mock("@vetclicklab/db/client", () => ({ db: {} }));
 vi.mock("@/lib/tenant-db", () => ({ withSystem: mocks.withSystem }));
 vi.mock("@/lib/billing/plans", () => ({
   billingEnforced: mocks.billingEnforced,

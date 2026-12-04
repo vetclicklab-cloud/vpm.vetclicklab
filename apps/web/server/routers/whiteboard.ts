@@ -12,8 +12,8 @@ import {
   rooms,
   locations,
   visitCloseouts,
-} from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import { dateInputUtcRangeForTimeZone } from "@/lib/date-input";
 import {
   appointmentStatusValues,

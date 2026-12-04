@@ -1,7 +1,7 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import bcrypt from "bcryptjs";
-import { db } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
 import {
   appointmentTypes,
   appointments,
@@ -15,7 +15,7 @@ import {
   rooms,
   services,
   users,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 
 const password = "password123";
 

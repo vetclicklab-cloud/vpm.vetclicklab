@@ -10,14 +10,14 @@ const TOKEN = "ab".repeat(32);
 
 runDatabaseIntegration("treatment-plan pool-size-one route", () => {
   afterAll(async () => {
-    await globalThis.__openpimsDb?.client.end();
-    globalThis.__openpimsDb = undefined;
+    await globalThis.__vetclicklabDb?.client.end();
+    globalThis.__vetclicklabDb = undefined;
   });
 
   it("rate-limits, resolves, and creates a digest-only signing request without nested acquisition", async () => {
     const { POST } = await import("./route");
     const response = await POST(
-      new Request(`https://openvpm.test/api/treatment-plan/${TOKEN}`, {
+      new Request(`https://vetclicklab.test/api/treatment-plan/${TOKEN}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -36,7 +36,7 @@ runDatabaseIntegration("treatment-plan pool-size-one route", () => {
     expect(response.status).toBe(201);
     await expect(response.json()).resolves.toEqual({
       status: "awaiting_signature",
-      signUrl: `https://openvpm.test/sign/${deriveTreatmentPlanConsentToken(TOKEN)}`,
+      signUrl: `https://vetclicklab.test/sign/${deriveTreatmentPlanConsentToken(TOKEN)}`,
     });
   }, 5_000);
 });

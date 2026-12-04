@@ -1,4 +1,4 @@
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   MIGRATION_PREVIEW_TTL_MS,

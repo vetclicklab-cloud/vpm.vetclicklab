@@ -1,6 +1,6 @@
 import { and, eq, gt, isNull, lt } from "drizzle-orm";
-import { clients, portalSessions, practices } from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+import { clients, portalSessions, practices } from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import {
   hashPortalSessionToken,
   PORTAL_SESSION_ABSOLUTE_TTL_MS,

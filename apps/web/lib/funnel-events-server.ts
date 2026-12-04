@@ -1,6 +1,6 @@
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
-import type { Database } from "@openpims/db/client";
-import { funnelEvents, practices } from "@openpims/db";
+import type { Database } from "@vetclicklab/db/client";
+import { funnelEvents, practices } from "@vetclicklab/db";
 import { withSystem } from "@/lib/tenant-db";
 import { upsertPracticeConversionMilestone } from "@/lib/conversion-milestones";
 

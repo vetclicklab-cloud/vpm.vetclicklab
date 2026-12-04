@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { db } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
 import { cronAuthError } from "@/lib/cron-auth";
 import { sendEmail } from "@/lib/email";
 import { alertOps } from "@/lib/alerts";

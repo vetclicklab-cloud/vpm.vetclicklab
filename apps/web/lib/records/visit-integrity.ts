@@ -1,6 +1,6 @@
 import { and, eq, isNull, sql } from "drizzle-orm";
-import { appointments, practices, visitCloseouts } from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+import { appointments, practices, visitCloseouts } from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 
 export type ClinicalAppendFailure =
   | "appointment_not_found"

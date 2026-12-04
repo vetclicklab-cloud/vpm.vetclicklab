@@ -68,7 +68,7 @@ const mocks = vi.hoisted(() => ({
   })),
 }));
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: {
     execute: mocks.dbExecute,
   },
@@ -76,10 +76,10 @@ vi.mock("@openpims/db/client", () => ({
 
 vi.mock("@/lib/tenant-db", () => ({ withSystem: mocks.withSystem }));
 
-vi.mock("@openpims/db/schema-drift", async () => {
+vi.mock("@vetclicklab/db/schema-drift", async () => {
   const actual = await vi.importActual<
-    typeof import("@openpims/db/schema-drift")
-  >("@openpims/db/schema-drift");
+    typeof import("@vetclicklab/db/schema-drift")
+  >("@vetclicklab/db/schema-drift");
   return { ...actual, findSchemaDrift: mocks.findSchemaDrift };
 });
 

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createHash } from "node:crypto";
-import { db } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
 import { alertOps, deliverOpsAlert } from "@/lib/alerts";
 import { cronAuthError } from "@/lib/cron-auth";
 import { reportCronHeartbeat } from "@/lib/cron-heartbeat";

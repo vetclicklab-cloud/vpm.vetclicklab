@@ -124,7 +124,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("@openpims/db/client", () => ({ db: {} }));
+vi.mock("@vetclicklab/db/client", () => ({ db: {} }));
 vi.mock("@/lib/tenant-db", () => ({
   withSystem: mocks.withSystem,
   withTenant: mocks.withTenant,
@@ -184,7 +184,7 @@ function captureRequest(
   if (file) formData.append("file", file);
   const headers = new Headers();
   if (idempotencyKey) headers.set("Idempotency-Key", idempotencyKey);
-  return new Request(`https://openvpm.test/api/capture/${tokenParam}`, {
+  return new Request(`https://vetclicklab.test/api/capture/${tokenParam}`, {
     method: "POST",
     headers,
     body: formData,

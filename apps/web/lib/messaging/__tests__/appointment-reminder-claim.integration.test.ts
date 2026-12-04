@@ -5,8 +5,8 @@ import { eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { Database } from "@openpims/db/client";
-import * as schema from "@openpims/db";
+import type { Database } from "@vetclicklab/db/client";
+import * as schema from "@vetclicklab/db";
 import { withTenant } from "@/lib/tenant-db";
 import {
   type AppointmentReminderClaim,
@@ -991,7 +991,7 @@ async function interruptedSmsFallbackEmailIsResentByEmail(f: ReminderFixture) {
 }
 
 type CachedDbGlobal = {
-  __openpimsDb?: { client: { end: (o: { timeout: number }) => Promise<void> } };
+  __vetclicklabDb?: { client: { end: (o: { timeout: number }) => Promise<void> } };
 };
 
 /** Run app modules that use the shared database client against this DB. */
@@ -1002,8 +1002,8 @@ async function withLiveDatabase<T>(databaseUrl: string, fn: () => Promise<T>) {
     return await fn();
   } finally {
     const cache = globalThis as CachedDbGlobal;
-    await cache.__openpimsDb?.client.end({ timeout: 5 });
-    cache.__openpimsDb = undefined;
+    await cache.__vetclicklabDb?.client.end({ timeout: 5 });
+    cache.__vetclicklabDb = undefined;
   }
 }
 
@@ -1184,7 +1184,7 @@ integration("appointment reminder claim under PostgreSQL concurrency", () => {
       await admin.unsafe(`create database "${databaseName}"`);
       try {
         for (const command of ["db:migrate", "db:rls"]) {
-          execFileSync("pnpm", ["--filter", "@openpims/db", command], {
+          execFileSync("pnpm", ["--filter", "@vetclicklab/db", command], {
             cwd: resolve(process.cwd(), "../.."),
             env: { ...process.env, DATABASE_URL: databaseUrl.toString() },
             stdio: "pipe",

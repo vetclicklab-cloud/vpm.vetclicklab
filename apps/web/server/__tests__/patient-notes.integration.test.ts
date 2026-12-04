@@ -29,7 +29,7 @@ integration("Direct patient notes PostgreSQL contract", () => {
     await admin.unsafe(`create database "${databaseName}"`);
     try {
       for (const command of ["db:migrate", "db:rls"]) {
-        execFileSync("pnpm", ["--filter", "@openpims/db", command], {
+        execFileSync("pnpm", ["--filter", "@vetclicklab/db", command], {
           cwd: resolve(process.cwd(), "../.."),
           env: { ...process.env, DATABASE_URL: databaseUrl.toString() },
           stdio: "pipe",

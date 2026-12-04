@@ -6,8 +6,8 @@ import {
   consentRequests,
   files,
   practices,
-} from "@openpims/db";
-import { db } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import { db } from "@vetclicklab/db/client";
 import { withSystem, withTenant } from "@/lib/tenant-db";
 import { rateLimit, rateLimitResponseHeaders } from "@/lib/rate-limit";
 import { clientIpFromRequest } from "@/lib/request-ip";

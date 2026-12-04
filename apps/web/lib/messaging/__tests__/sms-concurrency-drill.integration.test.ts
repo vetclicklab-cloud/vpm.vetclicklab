@@ -13,8 +13,8 @@ import {
   smsProviderEvents,
   smsSendAttemptEvents,
   smsSendAttempts,
-} from "@openpims/db";
-import { db, type Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import { db, type Database } from "@vetclicklab/db/client";
 import { rowsFromExecute } from "@/lib/db/execute-rows";
 import { lockPracticeForExternalSideEffects } from "@/lib/recovery-hold";
 import { withSystem } from "@/lib/tenant-db";

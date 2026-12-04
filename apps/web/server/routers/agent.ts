@@ -7,8 +7,8 @@ import {
   requireFeature,
   requireRole,
 } from "../trpc";
-import { practices } from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+import { practices } from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import {
   runAgent,
   isAgentConfigured,

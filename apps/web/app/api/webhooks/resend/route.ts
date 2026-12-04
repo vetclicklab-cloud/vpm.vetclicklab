@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { Resend, type WebhookEventPayload } from "resend";
 import { and, eq, inArray, isNull } from "drizzle-orm";
-import { db } from "@openpims/db/client";
-import { communications, emailSuppressions, practices } from "@openpims/db";
+import { db } from "@vetclicklab/db/client";
+import { communications, emailSuppressions, practices } from "@vetclicklab/db";
 import { withSystem, withTenant } from "@/lib/tenant-db";
 import { readRequestTextWithLimit } from "@/lib/request-json";
 import {

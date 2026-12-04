@@ -12,7 +12,7 @@ vi.mock("@/lib/stripe", () => ({
 const { resolveInvalidInvoiceCheckout } = await import(
   "../stripe-checkout-resolution"
 );
-const { auditLog } = await import("@openpims/db");
+const { auditLog } = await import("@vetclicklab/db");
 
 function auditDb() {
   const onConflictDoNothing = vi.fn(async () => undefined);

@@ -44,7 +44,7 @@ const mocks = vi.hoisted(() => ({
   processSmsOperationsAlertState: vi.fn(),
 }));
 
-vi.mock("@openpims/db/client", () => ({ db: mocks.db }));
+vi.mock("@vetclicklab/db/client", () => ({ db: mocks.db }));
 vi.mock("@/lib/alerts", () => ({
   alertOps: mocks.alertOps,
   deliverOpsAlert: mocks.alertOps,
@@ -87,7 +87,7 @@ describe("SMS operations cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/sms-operations"),
+      new Request("https://vetclicklab.test/api/cron/sms-operations"),
     );
 
     expect(response.status).toBe(401);
@@ -100,7 +100,7 @@ describe("SMS operations cron", () => {
     mocks.getSmsOperationsHealth.mockResolvedValueOnce(healthy);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/sms-operations"),
+      new Request("https://vetclicklab.test/api/cron/sms-operations"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -169,7 +169,7 @@ describe("SMS operations cron", () => {
     mocks.getSmsOperationsHealth.mockResolvedValueOnce(critical);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/sms-operations"),
+      new Request("https://vetclicklab.test/api/cron/sms-operations"),
     );
 
     expect(response.status).toBe(200);
@@ -223,7 +223,7 @@ describe("SMS operations cron", () => {
     };
     mocks.getSmsOperationsHealth.mockResolvedValueOnce(attention);
 
-    await GET(new Request("https://openvpm.test/api/cron/sms-operations"));
+    await GET(new Request("https://vetclicklab.test/api/cron/sms-operations"));
 
     expect(mocks.alertOps).toHaveBeenCalledWith(
       "SMS operations attention required",
@@ -258,7 +258,7 @@ describe("SMS operations cron", () => {
       deliveryFailed: false,
     });
 
-    await GET(new Request("https://openvpm.test/api/cron/sms-operations"));
+    await GET(new Request("https://vetclicklab.test/api/cron/sms-operations"));
 
     expect(mocks.processSmsOperationsAlertState).toHaveBeenCalledWith({
       fingerprint: expect.stringMatching(/^[0-9a-f]{64}$/),
@@ -289,7 +289,7 @@ describe("SMS operations cron", () => {
     mocks.alertOps.mockRejectedValueOnce(new Error("alert transport failed"));
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/sms-operations"),
+      new Request("https://vetclicklab.test/api/cron/sms-operations"),
     );
 
     expect(response.status).toBe(200);
@@ -315,7 +315,7 @@ describe("SMS operations cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/sms-operations"),
+      new Request("https://vetclicklab.test/api/cron/sms-operations"),
     );
 
     expect(response.status).toBe(200);
@@ -338,7 +338,7 @@ describe("SMS operations cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/sms-operations"),
+      new Request("https://vetclicklab.test/api/cron/sms-operations"),
     );
 
     expect(response.status).toBe(200);

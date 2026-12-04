@@ -114,7 +114,7 @@ export function demoRoleDestination(
 
 export function addDemoRoleSwitchMarker(destination: string): string {
   if (!destination.startsWith("/") || destination.startsWith("//")) return "/";
-  const url = new URL(destination, "https://demo.openvpm.local");
+  const url = new URL(destination, "https://demo.vetclicklab.local");
   url.searchParams.set(DEMO_ROLE_SWITCH_QUERY_PARAM, "1");
   return `${url.pathname}${url.search}${url.hash}`;
 }
@@ -126,7 +126,7 @@ export function stripDemoRoleSwitchMarker(currentPath: string): {
   if (!currentPath.startsWith("/") || currentPath.startsWith("//")) {
     return { hadMarker: false, path: "/" };
   }
-  const url = new URL(currentPath, "https://demo.openvpm.local");
+  const url = new URL(currentPath, "https://demo.vetclicklab.local");
   const hadMarker = url.searchParams.get(DEMO_ROLE_SWITCH_QUERY_PARAM) === "1";
   if (!hadMarker) return { hadMarker: false, path: currentPath };
   url.searchParams.delete(DEMO_ROLE_SWITCH_QUERY_PARAM);

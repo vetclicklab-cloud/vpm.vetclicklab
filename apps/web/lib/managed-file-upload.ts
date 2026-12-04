@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { and, eq, inArray, isNull } from "drizzle-orm";
-import { files } from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+import { files } from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import {
   readPrimaryObject,
   uploadManagedFile,

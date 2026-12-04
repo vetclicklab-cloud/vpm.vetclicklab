@@ -1,6 +1,6 @@
 import { and, eq, isNull, ne, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   invoiceItems,
   invoices,
@@ -14,7 +14,7 @@ import {
   visitWorkItems,
   appointments,
   practices,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { rowsFromExecute } from "@/lib/db/execute-rows";
 import {
   ambulatoryWorkspaceRolloutEnabled,

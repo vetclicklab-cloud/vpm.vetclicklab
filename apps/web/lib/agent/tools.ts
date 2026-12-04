@@ -15,7 +15,7 @@ import {
   gt,
   sql,
 } from "drizzle-orm";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   clients,
   patients,
@@ -30,7 +30,7 @@ import {
   locations,
   practices,
   clinicalRecordCorrections,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import {
   appointmentCreatedWebhookPayload,
   dispatchAppointmentWebhookAfterCommit,

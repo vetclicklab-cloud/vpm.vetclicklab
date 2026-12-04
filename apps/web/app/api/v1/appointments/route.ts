@@ -12,8 +12,8 @@ import {
   not,
   sql,
 } from "drizzle-orm";
-import { db } from "@openpims/db/client";
-import type { Database } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   appointments,
   appointmentTypes,
@@ -21,7 +21,7 @@ import {
   patients,
   rooms,
   users,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { authenticateApiKey } from "@/lib/api-auth";
 import { withTenant } from "@/lib/tenant-db";
 import { dispatchWebhookEvent } from "@/lib/webhook-dispatcher";
@@ -44,7 +44,7 @@ import {
   AppointmentCreateSchema,
   fromApiAppointmentCreate,
   toApiAppointment,
-} from "@/lib/compat/openvpm";
+} from "@/lib/compat/v1";
 import {
   conflictMessage,
   detectConflicts,

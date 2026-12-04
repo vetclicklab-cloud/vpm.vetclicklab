@@ -7,8 +7,8 @@ import { and, eq, isNull, sql } from "drizzle-orm";
 import { authOptions } from "@/lib/auth";
 import { nextAuthSecretRejected } from "@/lib/auth-secret";
 import { recordAuditLog } from "@/lib/audit";
-import { db } from "@openpims/db/client";
-import type { Database } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import { withTenant, withSystem } from "@/lib/tenant-db";
 import { assertHostedRlsRoleOnce } from "@/lib/rls-assertion";
 import {
@@ -20,7 +20,7 @@ import {
 import { knownDeviceCookieFromHeader } from "@/lib/known-device";
 import { sessionVersionIsCurrent } from "@/lib/session-version";
 import { externallyVisibleRequestOrigin } from "@/lib/request-origin";
-import { practices, users } from "@openpims/db";
+import { practices, users } from "@vetclicklab/db";
 import {
   billingEnforced,
   hasHostedFullAccess,

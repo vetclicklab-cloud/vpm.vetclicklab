@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { db } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
 import { AUTH_EMAIL_MAX_LENGTH } from "@/lib/auth-input-policy";
 import { isDemoDisclosureVersion } from "@/lib/growth/demo-disclosure";
 import {

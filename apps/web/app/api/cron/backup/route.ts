@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { isNull } from "drizzle-orm";
-import { db } from "@openpims/db/client";
-import { practices } from "@openpims/db";
+import { db } from "@vetclicklab/db/client";
+import { practices } from "@vetclicklab/db";
 import { exportPracticeData, backupKey } from "@/lib/backup/export";
 import {
   readPrimaryObject,

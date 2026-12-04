@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
   loadClinicPilotQueue: vi.fn(async () => []),
 }));
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: mocks.db,
 }));
 
@@ -178,7 +178,7 @@ describe("activation digest cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/activation-digest"),
+      new Request("https://vetclicklab.test/api/cron/activation-digest"),
     );
 
     expect(response.status).toBe(401);
@@ -191,7 +191,7 @@ describe("activation digest cron", () => {
     vi.stubEnv("PLATFORM_ADMIN_EMAILS", "");
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/activation-digest"),
+      new Request("https://vetclicklab.test/api/cron/activation-digest"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -235,7 +235,7 @@ describe("activation digest cron", () => {
     ] as never);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/activation-digest"),
+      new Request("https://vetclicklab.test/api/cron/activation-digest"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -321,7 +321,7 @@ describe("activation digest cron", () => {
     } as never);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/activation-digest"),
+      new Request("https://vetclicklab.test/api/cron/activation-digest"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -348,7 +348,7 @@ describe("activation digest cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/activation-digest"),
+      new Request("https://vetclicklab.test/api/cron/activation-digest"),
     );
 
     expect(response.status).toBe(200);

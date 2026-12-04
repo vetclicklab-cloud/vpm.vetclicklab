@@ -1,13 +1,13 @@
 import { createHash, randomUUID } from "node:crypto";
 import { and, eq, isNull, ne, or } from "drizzle-orm";
 import type { WebhookEventPayload } from "resend";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   authEmailAttempts,
   authEmailDeliveryEvents,
   authEmailProviderIdentityConflicts,
   authEmailWebhookConflicts,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { alertOps } from "@/lib/alerts";
 import { withSystem } from "@/lib/tenant-db";
 import {

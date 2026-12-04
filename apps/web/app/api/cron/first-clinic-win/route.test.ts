@@ -50,7 +50,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("@openpims/db/client", () => ({ db: mocks.db }));
+vi.mock("@vetclicklab/db/client", () => ({ db: mocks.db }));
 vi.mock("@/lib/tenant-db", () => ({ withSystem: mocks.withSystem }));
 vi.mock("@/lib/billing/plans", () => ({
   billingEnforced: mocks.billingEnforced,
@@ -103,7 +103,7 @@ describe("first clinic win cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/first-clinic-win"),
+      new Request("https://vetclicklab.test/api/cron/first-clinic-win"),
     );
 
     expect(response.status).toBe(401);
@@ -114,7 +114,7 @@ describe("first clinic win cron", () => {
     vi.stubEnv("FIRST_CLINIC_WIN_ENABLED", "false");
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/first-clinic-win"),
+      new Request("https://vetclicklab.test/api/cron/first-clinic-win"),
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -132,7 +132,7 @@ describe("first clinic win cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/first-clinic-win"),
+      new Request("https://vetclicklab.test/api/cron/first-clinic-win"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -163,7 +163,7 @@ describe("first clinic win cron", () => {
     mocks.selectResults.push([candidate()], []);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/first-clinic-win"),
+      new Request("https://vetclicklab.test/api/cron/first-clinic-win"),
     );
 
     await expect(response.json()).resolves.toMatchObject({

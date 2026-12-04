@@ -1,6 +1,6 @@
 import { and, asc, eq, isNull } from "drizzle-orm";
-import type { Database } from "@openpims/db/client";
-import { staffSchedules, users } from "@openpims/db";
+import type { Database } from "@vetclicklab/db/client";
+import { staffSchedules, users } from "@vetclicklab/db";
 import { dateInputTimeUtcInstant } from "@/lib/date-input";
 import { weekdayOfDateInput } from "@/lib/booking/page-config";
 import {

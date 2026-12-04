@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getTableConfig } from "drizzle-orm/pg-core";
-import { clinicalRecordCorrections, patientAllergies } from "@openpims/db";
+import { clinicalRecordCorrections, patientAllergies } from "@vetclicklab/db";
 
 const SCHEMA_MIGRATION =
   "packages/db/drizzle/0074_hesitant_franklin_richards.sql";

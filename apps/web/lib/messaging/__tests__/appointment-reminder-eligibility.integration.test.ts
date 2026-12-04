@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { eq, inArray } from "drizzle-orm";
-import { db } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
 import {
   appointments,
   clients,
@@ -9,7 +9,7 @@ import {
   locations,
   patients,
   practices,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import {
   appointmentReminderDispatchEligible,
   currentAppointmentReminderEmailRecipient,

@@ -1520,7 +1520,7 @@ function BillingTab() {
     );
   }
 
-  // Self-host: nothing to buy — everything is unlocked.
+  // Billing off (early access): nothing to buy — everything is unlocked.
   if (!data.billingEnforced) {
     return (
       <div className="space-y-6">
@@ -1533,10 +1533,9 @@ function BillingTab() {
               </h3>
             </div>
             <p className="mt-2 text-sm text-muted-foreground">
-              You&apos;re running VetClickLab on your own infrastructure. Every
-              feature is available and there&apos;s no subscription — free
-              forever. Plans below are how the managed VetClickLab Cloud is priced,
-              for reference.
+              VetClickLab is free during early access. Every feature is
+              available and there&apos;s nothing to pay. We&apos;ll let you know
+              well before paid plans start.
             </p>
           </div>
           <ClientPaymentProcessingSection
@@ -1551,13 +1550,6 @@ function BillingTab() {
             onDashboard={() => openPaymentAccountDashboard.mutate()}
           />
         </div>
-        <PlanGrid
-          plans={data.plans}
-          currentTier={data.tier}
-          enforced={false}
-          onChoose={() => {}}
-          busyTier={null}
-        />
       </div>
     );
   }
@@ -1971,142 +1963,6 @@ function ClientPaymentProcessingSection({
           ) : null}
         </div>
       )}
-    </div>
-  );
-}
-
-function PlanGrid({
-  plans,
-  currentTier,
-  enforced,
-  onChoose,
-  busyTier,
-}: {
-  plans: Array<{
-    tier: string;
-    name: string;
-    locationUnitPriceMonthlyUsd: number | null;
-    seatUnitPriceMonthlyUsd: number | null;
-    blurb: string;
-    features: string[];
-    seatLimit: number | null;
-    locationLimit: number | null;
-    includedSmsPerMonth: number | null;
-    includedAiRunsPerMonth: number | null;
-    aiOveragePriceUsd: number | null;
-    smsOveragePriceUsd: number | null;
-    selfServe: boolean;
-    purchasable: boolean;
-  }>;
-  currentTier: string;
-  enforced: boolean;
-  onChoose: (tier: "cloud") => void;
-  busyTier: string | null;
-}) {
-  return (
-    <div className="grid gap-4 sm:grid-cols-3">
-      {plans.map((p) => {
-        const isCurrent = p.tier === currentTier;
-        const canBuy =
-          enforced && p.purchasable && p.tier === "cloud" && !isCurrent;
-        return (
-          <div
-            key={p.tier}
-            className={cn(
-              "flex flex-col rounded-lg border bg-card p-5",
-              isCurrent
-                ? "border-primary ring-1 ring-primary"
-                : "border-border",
-            )}
-          >
-            <h4 className="font-heading text-base font-semibold">{p.name}</h4>
-            <p className="mt-1 text-2xl font-bold">
-              {p.locationUnitPriceMonthlyUsd === null ? (
-                "Custom"
-              ) : p.locationUnitPriceMonthlyUsd === 0 ? (
-                "Free"
-              ) : (
-                <>
-                  ${p.locationUnitPriceMonthlyUsd}
-                  <span className="text-sm font-normal text-muted-foreground">
-                    /location
-                  </span>
-                  <span className="block text-sm font-normal text-muted-foreground">
-                    {p.seatUnitPriceMonthlyUsd && p.seatUnitPriceMonthlyUsd > 0
-                      ? `+ $${p.seatUnitPriceMonthlyUsd}/staff/mo`
-                      : "unlimited staff"}
-                  </span>
-                </>
-              )}
-            </p>
-            <p className="mt-2 text-xs text-muted-foreground">{p.blurb}</p>
-            <ul className="mt-3 space-y-1 text-xs text-muted-foreground">
-              <li>
-                {p.seatLimit === null ? "All" : p.seatLimit} staff roles
-                included
-              </li>
-              <li>
-                {p.locationLimit === null ? "Unlimited" : p.locationLimit}{" "}
-                location
-                {p.locationLimit === 1 ? "" : "s"}
-              </li>
-              {p.includedSmsPerMonth ? (
-                <li>
-                  {p.includedSmsPerMonth.toLocaleString()} SMS/mo included
-                  {p.smsOveragePriceUsd
-                    ? `, then $${p.smsOveragePriceUsd}/SMS`
-                    : ""}
-                </li>
-              ) : null}
-              {p.includedAiRunsPerMonth ? (
-                <li>
-                  {p.includedAiRunsPerMonth.toLocaleString()} AI actions/mo
-                  included
-                  {p.aiOveragePriceUsd
-                    ? `, then $${p.aiOveragePriceUsd}/action`
-                    : ""}
-                </li>
-              ) : null}
-              {p.features.length > 0 ? (
-                p.features.map((f) => (
-                  <li key={f} className="flex items-center gap-1">
-                    <Check className="h-3 w-3 text-green-600" />
-                    {FEATURE_LABELS[f] ?? f}
-                  </li>
-                ))
-              ) : (
-                <li>Full core PIMS</li>
-              )}
-            </ul>
-            <div className="mt-4 pt-2">
-              {isCurrent ? (
-                <span className="text-xs font-medium text-primary">
-                  Current plan
-                </span>
-              ) : canBuy ? (
-                <Button
-                  size="sm"
-                  className="w-full"
-                  disabled={busyTier === p.tier}
-                  onClick={() => onChoose(p.tier as "cloud")}
-                >
-                  {busyTier === p.tier ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  ) : null}
-                  Choose {p.name}
-                </Button>
-              ) : !p.selfServe ? (
-                <a
-                  href="mailto:support@vetclicklab.com?subject=VetClickLab%20Enterprise"
-                  className="text-xs font-medium text-primary hover:underline"
-                >
-                  Contact sales
-                </a>
-              ) : null}
-            </div>
-          </div>
-        );
-      })}
     </div>
   );
 }

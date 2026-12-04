@@ -10,8 +10,8 @@ import {
   or,
   sql,
 } from "drizzle-orm";
-import { db } from "@openpims/db/client";
-import type { Database } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   clients,
   communications,
@@ -25,7 +25,7 @@ import {
   smsSendAttempts,
   smsSuppressions,
   users,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { recordUsage } from "@/lib/billing/usage";
 import { billingEnforced, hasHostedFullAccess } from "@/lib/billing/plans";
 import { envFlagEnabled } from "@/lib/env-bool";

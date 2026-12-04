@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { db } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
 import { withSystem } from "@/lib/tenant-db";
 import { insertFunnelEvent } from "@/lib/funnel-events-server";
 import { rateLimit, rateLimitResponseHeaders } from "@/lib/rate-limit";

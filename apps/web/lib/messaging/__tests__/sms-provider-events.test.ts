@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { normalizeProviderOccurredAt } from "../sms-provider-events";
 import { findMessagingLocationCandidatesForWebhookInTransaction } from "../inbound";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 
 const SERVICE_SOURCE = readFileSync(
   new URL("../sms-provider-events.ts", import.meta.url),

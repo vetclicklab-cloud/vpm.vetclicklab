@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { and, eq, isNull } from "drizzle-orm";
-import { db } from "@openpims/db/client";
-import { practices } from "@openpims/db";
+import { db } from "@vetclicklab/db/client";
+import { practices } from "@vetclicklab/db";
 import { alertOps } from "@/lib/alerts";
 import { cronAuthError } from "@/lib/cron-auth";
 import { reportCronHeartbeat } from "@/lib/cron-heartbeat";

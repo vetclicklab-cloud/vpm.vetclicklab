@@ -1,4 +1,4 @@
-import type { VisitTreatmentPlanPresentationDecision } from "@openpims/db";
+import type { VisitTreatmentPlanPresentationDecision } from "@vetclicklab/db";
 import {
   canonicalQuantity,
   quantityToThousandths,

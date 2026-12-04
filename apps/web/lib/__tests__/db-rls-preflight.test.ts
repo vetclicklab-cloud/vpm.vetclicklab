@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   describeRlsDeploymentCapabilityFailure,
   rlsDeploymentCapabilityIsReady,
-} from "@openpims/db/rls-preflight";
+} from "@vetclicklab/db/rls-preflight";
 
 describe("RLS deployment ownership preflight", () => {
   it("passes only when every managed public object is manageable", () => {

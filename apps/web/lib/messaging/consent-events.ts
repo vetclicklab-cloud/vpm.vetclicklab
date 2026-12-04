@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
-import { smsConsentEvents } from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+import { smsConsentEvents } from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 
 type SmsConsentEventDatabase = Pick<Database, "insert">;
 

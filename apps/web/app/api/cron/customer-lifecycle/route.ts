@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { sql, type SQL } from "drizzle-orm";
-import { db } from "@openpims/db/client";
-import type { Database } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import { alertOps } from "@/lib/alerts";
 import { billingEnforced } from "@/lib/billing/plans";
 import { cronAuthError } from "@/lib/cron-auth";

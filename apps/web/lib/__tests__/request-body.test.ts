@@ -5,7 +5,7 @@ import {
 } from "../request-body";
 
 function postRequest(body?: BodyInit) {
-  return new Request("https://openvpm.test/api/example", {
+  return new Request("https://vetclicklab.test/api/example", {
     method: "POST",
     body,
   });

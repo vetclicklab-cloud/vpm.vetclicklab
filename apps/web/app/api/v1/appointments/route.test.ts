@@ -112,7 +112,7 @@ vi.mock("@/lib/api-auth", () => ({
   authenticateApiKey: mocks.authenticateApiKey,
 }));
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: mocks.db,
 }));
 
@@ -130,8 +130,8 @@ vi.mock("@/lib/funnel-events-server", () => ({
 }));
 
 const { GET, POST } = await import("./route");
-const { appointments, clients, practices } = await import("@openpims/db");
-const { APPOINTMENT_NOTES_MAX_LENGTH } = await import("@/lib/compat/openvpm");
+const { appointments, clients, practices } = await import("@vetclicklab/db");
+const { APPOINTMENT_NOTES_MAX_LENGTH } = await import("@/lib/compat/v1");
 const { JSON_REQUEST_BODY_MAX_BYTES } = await import("@/lib/request-json");
 const { MAX_OFFSET } = await import("@/lib/compat/shared/pagination");
 
@@ -160,7 +160,7 @@ function appointmentBody(overrides: Record<string, unknown> = {}) {
 }
 
 function request(body: Record<string, unknown>) {
-  return new Request("https://openvpm.test/api/v1/appointments", {
+  return new Request("https://vetclicklab.test/api/v1/appointments", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
@@ -168,7 +168,7 @@ function request(body: Record<string, unknown>) {
 }
 
 function oversizedRequest() {
-  return new Request("https://openvpm.test/api/v1/appointments", {
+  return new Request("https://vetclicklab.test/api/v1/appointments", {
     method: "POST",
     headers: {
       "content-length": String(JSON_REQUEST_BODY_MAX_BYTES + 1),
@@ -179,7 +179,7 @@ function oversizedRequest() {
 }
 
 function getRequest(path = "/api/v1/appointments") {
-  return new Request(`https://openvpm.test${path}`, {
+  return new Request(`https://vetclicklab.test${path}`, {
     headers: { authorization: "Bearer ovpm_valid0000000000000000000000000" },
   });
 }

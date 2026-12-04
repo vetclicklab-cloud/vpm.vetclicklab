@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 import {
-  openvpmBrand,
+  vetclicklabBrand,
   renderWelcomeEmail,
   renderSetupRecoveryEmail,
   renderTrialEndingEmail,
@@ -15,7 +15,7 @@ import {
   renderNpsSurveyEmail,
   type AdoptionTip,
   type TrialUsage,
-} from "@openpims/email";
+} from "@vetclicklab/email";
 import {
   createEmailPreferenceLinks,
   emailPreferenceRecipientHash,
@@ -732,7 +732,7 @@ export async function sendStaffInviteEmail(data: {
 }
 
 // ---------------------------------------------------------------------------
-// Lifecycle emails (branded via @openpims/email — React Email)
+// Lifecycle emails (branded via @vetclicklab/email — React Email)
 // ---------------------------------------------------------------------------
 
 /** Welcome email sent when a practice signs up (hosted trial). */
@@ -744,7 +744,7 @@ export async function sendWelcomeEmail(data: {
   /** Set when the clinic starts in a preview before adding a card. */
   previewEndsAt?: Date | null;
 }): Promise<{ success: boolean; id?: string; error?: string }> {
-  const brand = openvpmBrand();
+  const brand = vetclicklabBrand();
   const recipientHash = emailPreferenceRecipientHash(data.to);
   if (!recipientHash) {
     return {
@@ -791,7 +791,7 @@ export async function sendSetupRecoveryEmail(data: {
   attemptNumber: 1 | 2;
   resumeUrl?: string;
 }): Promise<{ success: boolean; id?: string; error?: string }> {
-  const brand = openvpmBrand();
+  const brand = vetclicklabBrand();
   const recipientHash = emailPreferenceRecipientHash(data.to);
   if (!recipientHash) {
     return {
@@ -844,7 +844,7 @@ export async function sendCheckoutRecoveryEmail(data: {
   previewActive?: boolean;
   idempotencyKey: string;
 }): Promise<{ success: boolean; id?: string; error?: string }> {
-  const brand = openvpmBrand();
+  const brand = vetclicklabBrand();
   const recipientHash = emailPreferenceRecipientHash(data.to);
   const preferenceLinks = recipientHash
     ? createEmailPreferenceLinks({ kind: "recipient", id: recipientHash })
@@ -909,7 +909,7 @@ export async function sendDemoFollowupEmail(data: {
   anonymousId: string | null;
   idempotencyKey: string;
 }): Promise<{ success: boolean; id?: string; error?: string }> {
-  const brand = openvpmBrand();
+  const brand = vetclicklabBrand();
   const recipientHash = emailPreferenceRecipientHash(data.to);
   const preferenceLinks = recipientHash
     ? createEmailPreferenceLinks({ kind: "recipient", id: recipientHash })
@@ -964,7 +964,7 @@ export async function sendTrialEndingEmail(data: {
   usage?: TrialUsage | null;
   idempotencyKey?: string;
 }): Promise<{ success: boolean; id?: string; error?: string }> {
-  const brand = openvpmBrand();
+  const brand = vetclicklabBrand();
   const billingUrl = data.billingUrl ?? `${brand.appUrl}/settings?tab=billing`;
   const recipientHash = emailPreferenceRecipientHash(data.to);
   if (!recipientHash) {
@@ -1015,7 +1015,7 @@ export async function sendFirstClinicWinEmail(data: {
   billingUrl?: string;
   idempotencyKey: string;
 }): Promise<{ success: boolean; id?: string; error?: string }> {
-  const brand = openvpmBrand();
+  const brand = vetclicklabBrand();
   const billingUrl = data.billingUrl ?? `${brand.appUrl}/settings?tab=billing`;
   const recipientHash = emailPreferenceRecipientHash(data.to);
   if (!recipientHash) {
@@ -1063,7 +1063,7 @@ export async function sendPaymentReceiptEmail(data: {
   invoiceUrl?: string;
   idempotencyKey?: string;
 }): Promise<{ success: boolean; id?: string; error?: string }> {
-  const brand = openvpmBrand();
+  const brand = vetclicklabBrand();
   const { subject, html } = await renderPaymentReceiptEmail({
     brand,
     practiceName: data.practiceName,
@@ -1089,7 +1089,7 @@ export async function sendPaymentFailedEmail(data: {
   billingUrl?: string;
   idempotencyKey?: string;
 }): Promise<{ success: boolean; id?: string; error?: string }> {
-  const brand = openvpmBrand();
+  const brand = vetclicklabBrand();
   const billingUrl = data.billingUrl ?? `${brand.appUrl}/settings?tab=billing`;
   const { subject, html } = await renderPaymentFailedEmail({
     brand,
@@ -1153,7 +1153,7 @@ export async function sendTeamInviteNudgeEmail(data: {
   appointments: number;
   idempotencyKey: string;
 }): Promise<SendOutcome> {
-  const brand = openvpmBrand();
+  const brand = vetclicklabBrand();
   const preferenceLinks = recipientPreferenceLinks(data.to);
   if (!preferenceLinks) return PREFERENCES_UNAVAILABLE;
   const sender = growthSender(brand.supportEmail);
@@ -1178,7 +1178,7 @@ export async function sendTrialWinbackEmail(data: {
   usageSummary: string | null;
   idempotencyKey: string;
 }): Promise<SendOutcome> {
-  const brand = openvpmBrand();
+  const brand = vetclicklabBrand();
   const preferenceLinks = recipientPreferenceLinks(data.to);
   if (!preferenceLinks) return PREFERENCES_UNAVAILABLE;
   let reasonLinks: Array<{ label: string; url: string }> = [];
@@ -1241,7 +1241,7 @@ export async function sendAdoptionEmail(data: {
   gaps: AdoptionGap[];
   idempotencyKey: string;
 }): Promise<SendOutcome> {
-  const brand = openvpmBrand();
+  const brand = vetclicklabBrand();
   const preferenceLinks = recipientPreferenceLinks(data.to);
   if (!preferenceLinks) return PREFERENCES_UNAVAILABLE;
   if (data.gaps.length === 0) {
@@ -1270,7 +1270,7 @@ export async function sendNpsSurveyEmail(data: {
   survey: string;
   idempotencyKey: string;
 }): Promise<SendOutcome> {
-  const brand = openvpmBrand();
+  const brand = vetclicklabBrand();
   const preferenceLinks = recipientPreferenceLinks(data.to);
   if (!preferenceLinks) return PREFERENCES_UNAVAILABLE;
   const token = createNpsToken(data.practiceId, data.survey);

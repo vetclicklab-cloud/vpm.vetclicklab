@@ -1,7 +1,7 @@
 import { and, eq, isNull, or, sql } from "drizzle-orm";
-import { db } from "@openpims/db/client";
-import type { Database } from "@openpims/db/client";
-import { clients, smsSuppressions } from "@openpims/db";
+import { db } from "@vetclicklab/db/client";
+import type { Database } from "@vetclicklab/db/client";
+import { clients, smsSuppressions } from "@vetclicklab/db";
 import { withSystem } from "@/lib/tenant-db";
 import { normalizeE164 } from "./phone";
 import {

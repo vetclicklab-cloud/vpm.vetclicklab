@@ -96,7 +96,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("@openpims/db/client", () => ({ db: mocks.db }));
+vi.mock("@vetclicklab/db/client", () => ({ db: mocks.db }));
 vi.mock("next/cache", () => ({ unstable_noStore: mocks.noStore }));
 vi.mock("@/lib/tenant-db", () => ({
   withTenant: mocks.withTenant,

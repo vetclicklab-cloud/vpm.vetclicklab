@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import type { patients } from "@openpims/db";
+import type { patients } from "@vetclicklab/db";
 import {
   ApiClientSchema,
   ApiPatientSchema,

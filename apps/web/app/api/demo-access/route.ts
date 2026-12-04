@@ -2,8 +2,8 @@ import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
-import { db } from "@openpims/db/client";
-import { demoAccesses } from "@openpims/db";
+import { db } from "@vetclicklab/db/client";
+import { demoAccesses } from "@vetclicklab/db";
 import {
   createDemoAccessToken,
   DEMO_ACCESS_COOKIE_NAME,

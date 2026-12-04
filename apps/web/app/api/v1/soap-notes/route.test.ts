@@ -82,7 +82,7 @@ vi.mock("@/lib/api-auth", () => ({
   authenticateApiKey: mocks.authenticateApiKey,
 }));
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: mocks.db,
 }));
 
@@ -96,7 +96,7 @@ vi.mock("@/lib/webhook-dispatcher", () => ({
 
 const { POST } = await import("./route");
 const { appointments, patients, practices, users } =
-  await import("@openpims/db");
+  await import("@vetclicklab/db");
 const { SOAP_SECTION_MAX_LENGTH } = await import("@/lib/records/soap-content");
 const { SOAP_NOTE_TEMPLATES } = await import("@/lib/records/soap-templates");
 const { JSON_REQUEST_BODY_MAX_BYTES } = await import("@/lib/request-json");
@@ -119,7 +119,7 @@ function soapBody(overrides: Record<string, unknown> = {}) {
 }
 
 function request(body: Record<string, unknown>) {
-  return new Request("https://openvpm.test/api/v1/soap-notes", {
+  return new Request("https://vetclicklab.test/api/v1/soap-notes", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
@@ -127,7 +127,7 @@ function request(body: Record<string, unknown>) {
 }
 
 function oversizedRequest() {
-  return new Request("https://openvpm.test/api/v1/soap-notes", {
+  return new Request("https://vetclicklab.test/api/v1/soap-notes", {
     method: "POST",
     headers: {
       "content-length": String(JSON_REQUEST_BODY_MAX_BYTES + 1),

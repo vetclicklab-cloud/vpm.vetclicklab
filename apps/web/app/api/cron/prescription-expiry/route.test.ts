@@ -43,7 +43,7 @@ describe("prescription expiry cron", () => {
       new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401 }) as never,
     );
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/prescription-expiry"),
+      new Request("https://vetclicklab.test/api/cron/prescription-expiry"),
     );
     expect(response.status).toBe(401);
     expect(mocks.expireDuePrescriptions).not.toHaveBeenCalled();
@@ -51,7 +51,7 @@ describe("prescription expiry cron", () => {
 
   it("expires due prescriptions and dispatches lifecycle webhooks", async () => {
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/prescription-expiry"),
+      new Request("https://vetclicklab.test/api/cron/prescription-expiry"),
     );
     await expect(response.json()).resolves.toEqual({ expired: 1 });
     expect(mocks.dispatchWebhookEvent).toHaveBeenCalledWith(
@@ -72,7 +72,7 @@ describe("prescription expiry cron", () => {
       new Error("database unavailable"),
     );
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/prescription-expiry"),
+      new Request("https://vetclicklab.test/api/cron/prescription-expiry"),
     );
     expect(response.status).toBe(500);
     expect(mocks.alertOps).toHaveBeenCalledWith(

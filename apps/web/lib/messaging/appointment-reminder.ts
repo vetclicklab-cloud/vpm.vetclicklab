@@ -1,4 +1,4 @@
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   appointments,
   clients,
@@ -6,7 +6,7 @@ import {
   emailSuppressions,
   patients,
   practices,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { and, eq, gte, inArray, isNotNull, isNull, lt, lte, or, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { recoverStaleUnreservedSmsCommunication } from "@/lib/messaging/durable-sms-communication";

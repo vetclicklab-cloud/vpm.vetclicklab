@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
-import { db } from "@openpims/db/client";
-import type { Database } from "@openpims/db/client";
-import { patients, users } from "@openpims/db";
+import { db } from "@vetclicklab/db/client";
+import type { Database } from "@vetclicklab/db/client";
+import { patients, users } from "@vetclicklab/db";
 import { authenticateApiKey } from "@/lib/api-auth";
 import { withTenant } from "@/lib/tenant-db";
 import { dispatchWebhookEvent } from "@/lib/webhook-dispatcher";
@@ -16,7 +16,7 @@ import {
   type SoapNoteCreate,
   SoapNoteCreateSchema,
   toApiSoapNote,
-} from "@/lib/compat/openvpm";
+} from "@/lib/compat/v1";
 import {
   hasSoapContent,
   normalizeSoapSection,

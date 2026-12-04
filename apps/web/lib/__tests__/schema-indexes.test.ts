@@ -57,7 +57,7 @@ import {
   webhooks,
   wellnessEnrollments,
   wellnessPlans,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 
 function indexNames(table: PgTable): string[] {
   return getTableConfig(table)

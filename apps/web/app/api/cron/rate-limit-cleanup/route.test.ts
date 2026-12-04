@@ -46,7 +46,7 @@ describe("rate-limit cleanup cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/rate-limit-cleanup")
+      new Request("https://vetclicklab.test/api/cron/rate-limit-cleanup")
     );
 
     expect(response.status).toBe(401);
@@ -56,7 +56,7 @@ describe("rate-limit cleanup cron", () => {
 
   it("deletes expired buckets and reports heartbeat metrics", async () => {
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/rate-limit-cleanup")
+      new Request("https://vetclicklab.test/api/cron/rate-limit-cleanup")
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -80,7 +80,7 @@ describe("rate-limit cleanup cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/rate-limit-cleanup")
+      new Request("https://vetclicklab.test/api/cron/rate-limit-cleanup")
     );
 
     expect(response.status).toBe(500);

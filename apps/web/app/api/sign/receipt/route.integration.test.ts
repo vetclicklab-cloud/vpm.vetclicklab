@@ -2,13 +2,13 @@ import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
-import * as schema from "@openpims/db";
+import * as schema from "@vetclicklab/db";
 import {
   consentReceiptCapabilities,
   consentRequests,
   files,
-} from "@openpims/db";
-import { db } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import { db } from "@vetclicklab/db/client";
 import { withTenant } from "@/lib/tenant-db";
 import {
   hashConsentReceiptToken,
@@ -128,7 +128,7 @@ async function insertSignedReceiptFixture({
 }
 
 function request(receiptToken: string) {
-  return new Request("https://openvpm.test/api/sign/receipt", {
+  return new Request("https://vetclicklab.test/api/sign/receipt", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ receiptToken }),
@@ -141,8 +141,8 @@ runDatabaseIntegration("consent receipt pool-size-one route", () => {
   });
 
   afterAll(async () => {
-    await globalThis.__openpimsDb?.client.end();
-    globalThis.__openpimsDb = undefined;
+    await globalThis.__vetclicklabDb?.client.end();
+    globalThis.__vetclicklabDb = undefined;
   });
 
   it("atomically bounds concurrent claims and releases pool=1 before storage", async () => {

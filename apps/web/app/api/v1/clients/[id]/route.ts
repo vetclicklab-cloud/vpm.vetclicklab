@@ -1,7 +1,7 @@
 import { eq, and, isNull } from "drizzle-orm";
 import { NextResponse } from "next/server";
-import { db } from "@openpims/db/client";
-import { clients } from "@openpims/db";
+import { db } from "@vetclicklab/db/client";
+import { clients } from "@vetclicklab/db";
 import { authenticateApiKey } from "@/lib/api-auth";
 import { withTenant } from "@/lib/tenant-db";
 import {
@@ -10,7 +10,7 @@ import {
   notFound,
 } from "@/lib/compat/shared/errors";
 import { isUuid } from "@/lib/compat/shared/validation";
-import { toApiClient } from "@/lib/compat/openvpm";
+import { toApiClient } from "@/lib/compat/v1";
 import { assertActivePractice } from "@/lib/compat/shared/active-practice";
 
 export const dynamic = "force-dynamic";

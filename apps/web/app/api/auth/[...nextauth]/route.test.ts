@@ -31,7 +31,7 @@ describe("NextAuth route secret configuration", () => {
     vi.stubEnv("NEXTAUTH_SECRET", "   ");
 
     const response = await GET(
-      new Request("https://openvpm.test/api/auth/session") as never,
+      new Request("https://vetclicklab.test/api/auth/session") as never,
       context
     );
 
@@ -46,7 +46,7 @@ describe("NextAuth route secret configuration", () => {
     vi.stubEnv("NEXTAUTH_SECRET", " auth-secret ");
 
     const request = new Request(
-      "https://openvpm.test/api/auth/session"
+      "https://vetclicklab.test/api/auth/session"
     ) as never;
     const response = await POST(request, context);
 
@@ -60,7 +60,7 @@ describe("NextAuth route secret configuration", () => {
     vi.stubEnv("NEXTAUTH_SECRET", "docker-dev-secret-change-in-production");
 
     const response = await POST(
-      new Request("https://openvpm.test/api/auth/callback/credentials", {
+      new Request("https://vetclicklab.test/api/auth/callback/credentials", {
         method: "POST",
       }) as never,
       context
@@ -75,7 +75,7 @@ describe("NextAuth route secret configuration", () => {
     vi.stubEnv("NEXTAUTH_SECRET", "docker-dev-secret-change-in-production");
 
     const response = await GET(
-      new Request("https://openvpm.test/api/auth/session") as never,
+      new Request("https://vetclicklab.test/api/auth/session") as never,
       context
     );
 

@@ -98,7 +98,7 @@ export function sanitizeClientErrorPath(
 
   let pathname: string;
   try {
-    pathname = new URL(input, "https://openvpm.local").pathname;
+    pathname = new URL(input, "https://vetclicklab.local").pathname;
   } catch {
     return "/other";
   }

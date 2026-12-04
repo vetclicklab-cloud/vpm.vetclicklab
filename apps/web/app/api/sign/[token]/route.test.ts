@@ -164,7 +164,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("@openpims/db/client", () => ({ db: {} }));
+vi.mock("@vetclicklab/db/client", () => ({ db: {} }));
 vi.mock("@/lib/tenant-db", () => ({
   withSystem: mocks.withSystem,
   withTenant: mocks.withTenant,
@@ -238,7 +238,7 @@ function corruptSignatureDataUrl() {
 }
 
 function signRequest(tokenParam: string, body?: unknown) {
-  return new Request(`https://openvpm.test/api/sign/${tokenParam}`, {
+  return new Request(`https://vetclicklab.test/api/sign/${tokenParam}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: body === undefined ? "{" : JSON.stringify(body),
@@ -253,7 +253,7 @@ function callPost(tokenParam: string, body?: unknown) {
 
 function callGet(tokenParam: string) {
   return GET(
-    new Request(`https://openvpm.test/api/sign/${tokenParam}`) as never,
+    new Request(`https://vetclicklab.test/api/sign/${tokenParam}`) as never,
     { params: Promise.resolve({ token: tokenParam }) },
   );
 }

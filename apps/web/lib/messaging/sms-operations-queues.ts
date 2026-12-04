@@ -1,12 +1,12 @@
 import { and, asc, eq, isNull, lte, ne, sql } from "drizzle-orm";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   communications,
   smsDeliveryEventHistory,
   smsDeliveryEvents,
   smsSendAttemptEvents,
   smsSendAttempts,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { withSystem } from "@/lib/tenant-db";
 
 function redactedOperatorIdentity(value: string | null): string | null {

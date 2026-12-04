@@ -60,7 +60,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: mocks.db,
 }));
 
@@ -89,13 +89,13 @@ vi.mock("@/lib/billing/client-receipts", () => ({
 }));
 
 const { POST } = await import("./route");
-const { auditLog } = await import("@openpims/db");
+const { auditLog } = await import("@vetclicklab/db");
 vi.spyOn(console, "error").mockImplementation(() => {});
 const APPOINTMENT_ID = "00000000-0000-0000-0000-0000000000ab";
 const CLOSEOUT_ID = "00000000-0000-0000-0000-0000000000ac";
 
 function stripeRequest() {
-  return new Request("https://openvpm.test/api/webhooks/stripe-connect", {
+  return new Request("https://vetclicklab.test/api/webhooks/stripe-connect", {
     method: "POST",
     headers: { "stripe-signature": "sig" },
     body: "{}",
@@ -120,7 +120,7 @@ afterEach(() => {
 describe("Stripe Connect webhook", () => {
   it("rejects requests without a Stripe signature", async () => {
     const response = await POST(
-      new Request("https://openvpm.test/api/webhooks/stripe-connect", {
+      new Request("https://vetclicklab.test/api/webhooks/stripe-connect", {
         method: "POST",
         body: "{}",
       }) as never

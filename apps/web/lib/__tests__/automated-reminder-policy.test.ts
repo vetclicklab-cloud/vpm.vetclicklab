@@ -28,7 +28,7 @@ describe("automated reminder delivery policy", () => {
     "client@clinic.example",
     "client@clinic.invalid",
     "client@clinic.localhost",
-    "client@reminders.openvpm.test",
+    "client@reminders.vetclicklab.test",
   ])("recognizes reserved fixture address %s", (email) => {
     expect(hasReservedEmailDomain(email)).toBe(true);
     expect(

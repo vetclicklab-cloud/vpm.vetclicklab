@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { appointments, practices } from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+import { appointments, practices } from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import { lockOpenVisitForClinicalAppend } from "../visit-integrity";
 
 const PRACTICE_ID = "00000000-0000-0000-0000-000000000001";

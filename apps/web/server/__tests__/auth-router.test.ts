@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { users } from "@openpims/db";
+import { users } from "@vetclicklab/db";
 
 const mocks = vi.hoisted(() => ({
   rateLimit: vi.fn(async () => ({

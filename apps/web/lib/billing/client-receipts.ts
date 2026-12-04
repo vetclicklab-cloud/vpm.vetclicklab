@@ -1,6 +1,6 @@
 import { and, eq, isNull } from "drizzle-orm";
-import { clients, invoices, patients, practices } from "@openpims/db";
-import { db as systemDb, type Database } from "@openpims/db/client";
+import { clients, invoices, patients, practices } from "@vetclicklab/db";
+import { db as systemDb, type Database } from "@vetclicklab/db/client";
 import { sendClientPaymentReceiptEmail } from "@/lib/email";
 import { formatCurrency } from "@/lib/locale/format";
 import { centsToMoney } from "@/lib/billing/invoice-balance";

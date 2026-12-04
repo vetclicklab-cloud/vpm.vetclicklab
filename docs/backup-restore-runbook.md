@@ -161,11 +161,11 @@ a complete recovery source for that incident.
    with the exact destructive confirmation:
 
    ```sh
-   OWNER_RECOVERY_DATABASE_URL='<owner connection>' pnpm --filter @openpims/web backup:recover-practice -- \
+   OWNER_RECOVERY_DATABASE_URL='<owner connection>' pnpm --filter @vetclicklab/web backup:recover-practice -- \
      restore --practice-id 'PRACTICE_UUID' --practice-name 'Clinic name' \
      --backup '/verified/backup.json' --restore-legal-evidence
 
-   OWNER_RECOVERY_DATABASE_URL='<owner connection>' pnpm --filter @openpims/web backup:recover-practice -- \
+   OWNER_RECOVERY_DATABASE_URL='<owner connection>' pnpm --filter @vetclicklab/web backup:recover-practice -- \
      restore --practice-id 'PRACTICE_UUID' --practice-name 'Clinic name' \
      --backup '/verified/backup.json' --restore-legal-evidence --execute \
      --confirmation 'RESTORE:PRACTICE_UUID'

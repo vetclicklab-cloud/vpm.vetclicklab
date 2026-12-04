@@ -28,7 +28,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: mocks.db,
 }));
 
@@ -54,7 +54,7 @@ const EVENT = "appointment.created";
 
 function webhook(overrides: Partial<WebhookRow> = {}): WebhookRow {
   return {
-    url: "https://example.com/openvpm",
+    url: "https://example.com/vetclicklab",
     secret: "secret",
     events: [EVENT],
     ...overrides,
@@ -96,7 +96,7 @@ describe("webhook dispatcher delivery", () => {
     const call = fetchMock.mock.calls[0];
     expect(call).toBeDefined();
     const [url, init] = call as unknown as [string, RequestInit];
-    expect(url).toBe("https://example.com/openvpm");
+    expect(url).toBe("https://example.com/vetclicklab");
     expect(init.signal).toBeInstanceOf(AbortSignal);
     expect(init.headers).toMatchObject({
       "Content-Type": "application/json",

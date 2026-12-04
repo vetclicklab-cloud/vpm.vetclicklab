@@ -33,6 +33,7 @@ overrides:
   uuid: 11.1.1
   vite@7: 7.3.7
   zod@4: 4.6.7
+  cross-spawn@7: 7.1.2
 
 importers:
 
@@ -63,9 +64,6 @@ importers:
         specifier: ^19.2.8
         version: 19.2.8(react@19.2.8)
     devDependencies:
-      '@openpims/config':
-        specifier: workspace:*
-        version: link:../../packages/config
       '@playwright/test':
         specifier: ^1.58.2
         version: 1.58.2
@@ -78,6 +76,9 @@ importers:
       '@types/react-dom':
         specifier: ^19.2.4
         version: 19.2.4(@types/react@19.2.18)
+      '@vetclicklab/config':
+        specifier: workspace:*
+        version: link:../../packages/config
       autoprefixer:
         specifier: ^10.4.0
         version: 10.4.27(postcss@8.5.26)
@@ -111,15 +112,6 @@ importers:
       '@aws-sdk/s3-request-presigner':
         specifier: ^3.1105.0
         version: 3.1105.0
-      '@openpims/api':
-        specifier: workspace:*
-        version: link:../../packages/api
-      '@openpims/db':
-        specifier: workspace:*
-        version: link:../../packages/db
-      '@openpims/email':
-        specifier: workspace:*
-        version: link:../../packages/email
       '@radix-ui/react-avatar':
         specifier: ^1.1.11
         version: 1.1.11(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -180,6 +172,15 @@ importers:
       '@vercel/oidc':
         specifier: ^3.8.4
         version: 3.8.4
+      '@vetclicklab/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@vetclicklab/db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@vetclicklab/email':
+        specifier: workspace:*
+        version: link:../../packages/email
       ai:
         specifier: ^6.0.209
         version: 6.0.209(zod@4.6.7)
@@ -253,9 +254,6 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
     devDependencies:
-      '@openpims/config':
-        specifier: workspace:*
-        version: link:../../packages/config
       '@types/bcryptjs':
         specifier: ^2.4.0
         version: 2.4.6
@@ -271,6 +269,9 @@ importers:
       '@types/react-dom':
         specifier: ^19.2.4
         version: 19.2.4(@types/react@19.2.18)
+      '@vetclicklab/config':
+        specifier: workspace:*
+        version: link:../../packages/config
       autoprefixer:
         specifier: ^10.4.0
         version: 10.4.27(postcss@8.5.26)
@@ -302,7 +303,7 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
     devDependencies:
-      '@openpims/config':
+      '@vetclicklab/config':
         specifier: workspace:*
         version: link:../config
       typescript:
@@ -333,7 +334,7 @@ importers:
         specifier: ^3.4.0
         version: 3.4.8
     devDependencies:
-      '@openpims/config':
+      '@vetclicklab/config':
         specifier: workspace:*
         version: link:../config
       drizzle-kit:
@@ -361,15 +362,15 @@ importers:
         specifier: ^19.2.8
         version: 19.2.8(react@19.2.8)
     devDependencies:
-      '@openpims/config':
-        specifier: workspace:*
-        version: link:../config
       '@types/node':
         specifier: ^20.0.0
         version: 20.19.37
       '@types/react':
         specifier: ^19.2.18
         version: 19.2.18
+      '@vetclicklab/config':
+        specifier: workspace:*
+        version: link:../config
       tsx:
         specifier: ^4.23.12
         version: 4.23.12
@@ -2402,8 +2403,8 @@ packages:
   core-js@3.49.0:
     resolution: {integrity: sha512-es1U2+YTtzpwkxVLwAFdSpaIMyQaq0PBgm3YD1W3Qpsn1NAmO3KSgZfu+oGSWVu6NvLHoHCV/aYcsE5wiB7ALg==}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   css-line-break@2.1.0:
@@ -5706,7 +5707,7 @@ snapshots:
   core-js@3.49.0:
     optional: true
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -5933,7 +5934,7 @@ snapshots:
 
   execa@5.1.1:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       get-stream: 6.0.1
       human-signals: 2.1.0
       is-stream: 2.0.1

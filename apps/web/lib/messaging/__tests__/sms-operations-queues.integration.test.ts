@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { db } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
 import {
   loadSmsDeliveryEventQueue,
   loadSmsSendAttemptQueue,

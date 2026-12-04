@@ -14,7 +14,7 @@ import {
 } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { createRouter, protectedProcedure, requireRole } from "../trpc";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   appointments,
   appointmentTypes,
@@ -39,7 +39,7 @@ import {
   visitCloseouts,
   visitWorkItems,
   users,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import {
   CLOSEOUT_DIAGNOSIS_MAX_LENGTH,
   CLOSEOUT_FOLLOW_UP_NOTES_MAX_LENGTH,

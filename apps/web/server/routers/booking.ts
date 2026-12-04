@@ -16,7 +16,7 @@ import {
   patients,
   communications,
   locations,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { rateLimit } from "@/lib/rate-limit";
 import { dateInputTimeUtcInstant } from "@/lib/date-input";
 import {

@@ -1,11 +1,11 @@
 import { and, eq, isNotNull, isNull, sql } from "drizzle-orm";
-import { db } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
 import {
   practices,
   prescriptionEvents,
   prescriptions,
-} from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import { withSystem } from "@/lib/tenant-db";
 
 export const PRESCRIPTION_EXPIRY_BATCH_SIZE = 250;

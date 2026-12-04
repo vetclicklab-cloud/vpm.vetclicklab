@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandBadge } from "@/components/brand/brand-mark";
-import { openvpmBrand } from "@openpims/email";
+import { vetclicklabBrand } from "@vetclicklab/email";
 import {
   isNpsScore,
   npsCategory,
@@ -49,7 +49,7 @@ export default async function NpsPage({
   const preselected = scoreParam(param(params.score));
   const saved = scoreParam(param(params.saved));
   const valid = verifyNpsToken(token) != null;
-  const supportEmail = openvpmBrand().supportEmail;
+  const supportEmail = vetclicklabBrand().supportEmail;
 
   return (
     <main

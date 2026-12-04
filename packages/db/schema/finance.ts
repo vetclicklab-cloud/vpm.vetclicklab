@@ -19,7 +19,7 @@ import { users } from "./users";
 
 /**
  * Stripe's immutable settlement projection for one locally recorded payment.
- * Amounts use integer minor units so gross = Stripe fee + OpenVPM fee + clinic
+ * Amounts use integer minor units so gross = Stripe fee + VetClickLab fee + clinic
  * net can be proved without floating-point or report-time inference.
  */
 export const paymentProcessorSettlements = pgTable(

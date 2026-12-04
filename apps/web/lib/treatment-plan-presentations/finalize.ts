@@ -9,8 +9,8 @@ import {
   visitTreatmentPlanRevisions,
   visitTreatmentPlans,
   type VisitTreatmentPlanPresentationDecision,
-} from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 
 export async function finalizeTreatmentPlanResponseForConsent(
   tx: Database,

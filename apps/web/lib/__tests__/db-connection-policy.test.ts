@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isPooledDatabaseConnection } from "@openpims/db/connection-policy";
+import { isPooledDatabaseConnection } from "@vetclicklab/db/connection-policy";
 
 describe("database connection policy", () => {
   it("recognizes Supabase pooler hosts, the pooler port, and the explicit flag", () => {

@@ -26,7 +26,7 @@ const { MESSAGING_WEBHOOK_BODY_MAX_BYTES } =
   await import("@/lib/messaging-webhook-limits");
 
 function request(body: unknown, headers: Record<string, string> = {}) {
-  return new Request("https://openvpm.test/api/webhooks/telnyx", {
+  return new Request("https://vetclicklab.test/api/webhooks/telnyx", {
     method: "POST",
     headers: {
       "content-type": "application/json",
@@ -73,7 +73,7 @@ afterEach(() => {
 describe("Telnyx durable webhook intake", () => {
   it("rejects oversized bodies before signature verification or persistence", async () => {
     const response = await POST(
-      new Request("https://openvpm.test/api/webhooks/telnyx", {
+      new Request("https://vetclicklab.test/api/webhooks/telnyx", {
         method: "POST",
         headers: {
           "content-length": String(MESSAGING_WEBHOOK_BODY_MAX_BYTES + 1),
@@ -89,7 +89,7 @@ describe("Telnyx durable webhook intake", () => {
   it("rejects streamed oversized bodies without trusting content-length", async () => {
     process.env.TELNYX_PUBLIC_KEY = "pub";
     const response = await POST(
-      new Request("https://openvpm.test/api/webhooks/telnyx", {
+      new Request("https://vetclicklab.test/api/webhooks/telnyx", {
         method: "POST",
         headers: {
           "telnyx-signature-ed25519": "signature",

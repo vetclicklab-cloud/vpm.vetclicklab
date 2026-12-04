@@ -98,7 +98,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: mocks.db,
 }));
 
@@ -186,7 +186,7 @@ describe("backup cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/backup"),
+      new Request("https://vetclicklab.test/api/cron/backup"),
     );
 
     expect(response.status).toBe(401);
@@ -198,7 +198,7 @@ describe("backup cron", () => {
 
   it("exports each active practice in tenant context and uploads dated JSON", async () => {
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/backup"),
+      new Request("https://vetclicklab.test/api/cron/backup"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -285,7 +285,7 @@ describe("backup cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/backup"),
+      new Request("https://vetclicklab.test/api/cron/backup"),
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -341,7 +341,7 @@ describe("backup cron", () => {
     }));
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/backup"),
+      new Request("https://vetclicklab.test/api/cron/backup"),
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -397,7 +397,7 @@ describe("backup cron", () => {
     }));
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/backup"),
+      new Request("https://vetclicklab.test/api/cron/backup"),
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -435,7 +435,7 @@ describe("backup cron", () => {
     }));
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/backup"),
+      new Request("https://vetclicklab.test/api/cron/backup"),
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -471,7 +471,7 @@ describe("backup cron", () => {
     }));
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/backup"),
+      new Request("https://vetclicklab.test/api/cron/backup"),
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -492,7 +492,7 @@ describe("backup cron", () => {
     });
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/backup"),
+      new Request("https://vetclicklab.test/api/cron/backup"),
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -537,7 +537,7 @@ describe("backup cron", () => {
     });
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/backup"),
+      new Request("https://vetclicklab.test/api/cron/backup"),
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -567,7 +567,7 @@ describe("backup cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/backup"),
+      new Request("https://vetclicklab.test/api/cron/backup"),
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -597,7 +597,7 @@ describe("backup cron", () => {
     mocks.readReplicaObject.mockResolvedValue({ status: "failed" });
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/backup"),
+      new Request("https://vetclicklab.test/api/cron/backup"),
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -634,7 +634,7 @@ describe("backup cron", () => {
       .mockResolvedValueOnce({ status: "failed" });
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/backup"),
+      new Request("https://vetclicklab.test/api/cron/backup"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -686,7 +686,7 @@ describe("backup cron", () => {
 
     try {
       const response = await GET(
-        new Request("https://openvpm.test/api/cron/backup"),
+        new Request("https://vetclicklab.test/api/cron/backup"),
       );
 
       expect(response.status).toBe(500);

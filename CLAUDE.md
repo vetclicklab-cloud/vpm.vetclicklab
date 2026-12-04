@@ -2,42 +2,52 @@
 
 Instructions for Claude Code agents working in this repo.
 
-## Project management — Jira (OpenVPM)
+## How we work
 
-We run the OpenVPM build lifecycle on Jira. **Agents coordinate through the board:
-read your queue there, and record your work there.**
+Every change goes through these steps, in order:
 
-- **Board:** Jira project **`OPENVPM`** via the Atlassian MCP (the site host + cloud id resolve at runtime and are kept out of this public repo).
-- **Before working the board or picking up a ticket, read
-  [`docs/agents/jira-operating-manual.md`](docs/agents/jira-operating-manual.md)** —
-  it defines the workflow states, the label vocabulary, the Golden Ticket template,
-  the comment protocol, and the guardrails.
+1. **Plan:** say what will change, which workflows it touches (auth, dashboard,
+   schedule, patients/clients, records/encounters, billing, inventory,
+   communications, settings, client portal), how it will be tested, and how to
+   roll it back. Get approval before building.
+2. **Build with tests:** write or update a test that fails first, then make it
+   pass. Prefer tests of behaviour (rendered output, API/tRPC results, database
+   state) over tests that read source text.
+3. **Check it works:** `pnpm type-check`, `pnpm test` and `pnpm build` must
+   pass. For UI work, also run the touched pages in a browser.
+4. **Check how it looks:** desktop (1440), tablet (834) and phone (390) widths;
+   no sideways scrolling, tap targets at least 44px, readable contrast, no
+   console errors.
+5. **Independent review:** review the diff for bugs and security
+   (authentication, practice/tenant scoping, uploads, billing, messaging, portal)
+   before asking for acceptance.
+6. **Acceptance:** the owner signs off.
+7. **Deploy:** only when explicitly asked.
 
-Quick rules (full detail in the manual):
+Commit in small steps on a feature branch. Never push, deploy, or change
+hosted settings unless explicitly asked.
 
-- **Your queue:** `project = OPENVPM AND status = "To Do" AND labels = agent-ready ORDER BY priority DESC`
-- **Pick up** → move to *In Progress*, comment `[agent:<role>] plan: …`. WIP = 1 per agent.
-- **Finish** → move to *In Review*, flip the acceptance-criteria ☐ to ✅, comment
-  `[agent:<role>] done: … · PR: <url> · tests: <evidence>`.
-- **Stuck** → move to *Blocked*, comment `[blocked] waiting on: … · @Evan`.
-- Sign every comment with your role: `[agent:eng|qa|gtm|ops|design]`.
-- **Never** delete issues, bulk-transition, or move a `risk:*` ticket to *Done* —
-  those need a human.
+## Safety rules
+
+- Test data only. Never use or import real clinic, patient, client or payment
+  records.
+- Keep SMS, email, live payments and AI providers switched off unless
+  explicitly told otherwise.
+- Never print, log or commit secrets, tokens, `.env` files or connection
+  strings.
+- Database migrations are append-only: never edit or delete an existing
+  migration, and never reset, drop, truncate or reseed a shared database.
+- Keep the LICENSE file and copyright notices.
 
 ## Public voice — PRs, commits, and issues
 
-This is a public open-source repo. Pull request descriptions, commit messages,
-and GitHub issues are community-facing. Write them for the project and the
-clinics it serves, not as an internal changelog:
+This repository is public. Pull request descriptions, commit messages and
+GitHub issues are read by anyone, so write them for the clinics using
+VetClickLab, not as an internal changelog:
 
-- Frame every change by the problem it solves for people using OpenVPM.
-- No customer, prospect, or partner names. No team-member names or first-person
-  founder references ("X promised", "X asked for").
-- No internal specifics: deals, conversations and their dates, production log
-  or request ids, dashboard links, account identifiers.
-- Who asked, why now, and other context with names belongs in the private
-  tracker (Jira) — link the ticket key instead.
-- Product roadmap and decision records stay out of the repo. Internal
-  journals, launch checklists, call notes, and strategy write-ups live in the
-  private tracker. The exception is community-facing material that materially
-  betters the open-source project (ROADMAP.md, user docs, runbooks).
+- Frame every change by the problem it solves for the clinic.
+- No customer, prospect, partner or team-member names.
+- No internal specifics: deals, conversations, log or request ids, dashboard
+  links, account identifiers.
+- Internal plans, decision records and launch notes stay out of the repo.
+  User docs, runbooks and ROADMAP.md are fine.

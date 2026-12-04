@@ -117,7 +117,7 @@ integration("Staff session revocation PostgreSQL contract", () => {
     admin = postgres(adminUrl, { max: 1 });
     await admin.unsafe(`create database "${databaseName}"`);
     for (const command of ["db:migrate", "db:rls"]) {
-      execFileSync("pnpm", ["--filter", "@openpims/db", command], {
+      execFileSync("pnpm", ["--filter", "@vetclicklab/db", command], {
         cwd: resolve(process.cwd(), "../.."),
         env: { ...process.env, DATABASE_URL: ownerUrl.toString() },
         stdio: "pipe",
@@ -150,11 +150,11 @@ integration("Staff session revocation PostgreSQL contract", () => {
 
   afterAll(async () => {
     process.env = originalEnv;
-    const { db } = await import("@openpims/db/client");
+    const { db } = await import("@vetclicklab/db/client");
     await (db as unknown as { $client?: { end(): Promise<void> } }).$client
       ?.end()
       .catch(() => undefined);
-    globalThis.__openpimsDb = undefined;
+    globalThis.__vetclicklabDb = undefined;
     await owner?.end();
     if (admin) {
       await admin.unsafe(
@@ -249,7 +249,7 @@ integration("Staff session revocation PostgreSQL contract", () => {
     ).resolves.toMatchObject({ id: vet.id });
 
     const { createAuthToken } = await import("@/lib/auth-tokens");
-    const { db } = await import("@openpims/db/client");
+    const { db } = await import("@vetclicklab/db/client");
     const { withSystem } = await import("@/lib/tenant-db");
     const token = await withSystem(db, (tx) =>
       createAuthToken({

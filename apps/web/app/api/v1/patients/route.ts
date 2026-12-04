@@ -1,13 +1,13 @@
 import { eq, and, isNull, desc, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
-import { db } from "@openpims/db/client";
-import { patients } from "@openpims/db";
+import { db } from "@vetclicklab/db/client";
+import { patients } from "@vetclicklab/db";
 import { authenticateApiKey } from "@/lib/api-auth";
 import { withTenant } from "@/lib/tenant-db";
 import { apiError, withErrorHandling } from "@/lib/compat/shared/errors";
 import { parsePagination, paginated } from "@/lib/compat/shared/pagination";
 import { isUuid } from "@/lib/compat/shared/validation";
-import { toApiPatient } from "@/lib/compat/openvpm";
+import { toApiPatient } from "@/lib/compat/v1";
 import { assertActivePractice } from "@/lib/compat/shared/active-practice";
 
 export const dynamic = "force-dynamic";

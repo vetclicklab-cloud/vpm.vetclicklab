@@ -8,8 +8,8 @@ import {
   rooms,
   locations,
   users,
-} from "@openpims/db";
-import { db } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import { db } from "@vetclicklab/db/client";
 import { withSystem } from "@/lib/tenant-db";
 import {
   rateLimit,

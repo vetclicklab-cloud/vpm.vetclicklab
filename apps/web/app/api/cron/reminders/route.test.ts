@@ -138,7 +138,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: mocks.db,
 }));
 
@@ -228,7 +228,7 @@ describe("appointment reminder cron", () => {
     mocks.selectResults.push([]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -248,7 +248,7 @@ describe("appointment reminder cron", () => {
     mocks.eligibilityResults.push([]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -274,7 +274,7 @@ describe("appointment reminder cron", () => {
     ]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -301,12 +301,12 @@ describe("appointment reminder cron", () => {
   it("suppresses reserved fixture email domains even when SMS is preferred", async () => {
     mocks.selectResults.push([
       appointment({
-        clientEmail: " ada@reminders.openvpm.test ",
+        clientEmail: " ada@reminders.vetclicklab.test ",
       }),
     ]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -341,7 +341,7 @@ describe("appointment reminder cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -391,7 +391,7 @@ describe("appointment reminder cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -435,7 +435,7 @@ describe("appointment reminder cron", () => {
     ]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -476,7 +476,7 @@ describe("appointment reminder cron", () => {
     ]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -512,7 +512,7 @@ describe("appointment reminder cron", () => {
     ]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -561,7 +561,7 @@ describe("appointment reminder cron", () => {
     ]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -583,7 +583,7 @@ describe("appointment reminder cron", () => {
     mocks.selectResults.push([appointment({ clientEmail: null })], []);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -616,7 +616,7 @@ describe("appointment reminder cron", () => {
     mocks.claimResults.push([]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -657,7 +657,7 @@ describe("appointment reminder cron", () => {
     mocks.claimResults.push([]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -679,7 +679,7 @@ describe("appointment reminder cron", () => {
     mocks.reclaimResults.push([]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -707,7 +707,7 @@ describe("appointment reminder cron", () => {
     });
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -743,7 +743,7 @@ describe("appointment reminder cron", () => {
     });
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -784,7 +784,7 @@ describe("appointment reminder cron", () => {
     });
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toMatchObject({ failed: 1 });
@@ -803,7 +803,7 @@ describe("appointment reminder cron", () => {
     });
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -833,7 +833,7 @@ describe("appointment reminder cron", () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toMatchObject({ failed: 1 });
@@ -860,7 +860,7 @@ describe("appointment reminder cron", () => {
     mocks.lockPracticeForExternalSideEffects.mockResolvedValueOnce(false);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toMatchObject({ failed: 1 });
@@ -878,7 +878,7 @@ describe("appointment reminder cron", () => {
     mocks.fenceResults.push([]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toMatchObject({
@@ -912,7 +912,7 @@ describe("appointment reminder cron", () => {
       });
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toMatchObject({ sent: 0, failed: 1 });
@@ -934,7 +934,7 @@ describe("appointment reminder cron", () => {
     ]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toMatchObject({ failed: 1 });
@@ -955,7 +955,7 @@ describe("appointment reminder cron", () => {
     mocks.reclaimResults.push([{ id: "comm-stale" }]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -999,7 +999,7 @@ describe("appointment reminder cron", () => {
     ]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toMatchObject({ sent: 1, failed: 0 });
@@ -1039,7 +1039,7 @@ describe("appointment reminder cron", () => {
     );
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -1074,7 +1074,7 @@ describe("appointment reminder cron", () => {
     ]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({
@@ -1108,7 +1108,7 @@ describe("appointment reminder cron", () => {
     ]);
 
     const response = await GET(
-      new Request("https://openvpm.test/api/cron/reminders"),
+      new Request("https://vetclicklab.test/api/cron/reminders"),
     );
 
     await expect(response.json()).resolves.toEqual({

@@ -63,7 +63,7 @@ vi.mock("@/lib/auth", () => ({
   authOptions: {},
 }));
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: {},
 }));
 
@@ -93,7 +93,7 @@ const { GET } = await import("./route");
 const { UPLOAD_FILE_MAX_BYTES } = await import("@/lib/upload-limits");
 
 function fileRequest(path: string) {
-  return new Request(`https://openvpm.test/api/files/${path}`) as never;
+  return new Request(`https://vetclicklab.test/api/files/${path}`) as never;
 }
 
 function routeContext(path: string[]) {

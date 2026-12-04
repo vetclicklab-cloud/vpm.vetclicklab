@@ -1,6 +1,6 @@
 import { and, eq, isNull } from "drizzle-orm";
-import { practiceConversionMilestones, practices } from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+import { practiceConversionMilestones, practices } from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import {
   billingEnforced,
   hasHostedFullAccess,

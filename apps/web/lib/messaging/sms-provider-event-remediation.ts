@@ -12,8 +12,8 @@ import {
   smsProviderEventResolutions,
   smsProviderEvents,
   smsSuppressions,
-} from "@openpims/db";
-import { db, type Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import { db, type Database } from "@vetclicklab/db/client";
 import { withSystem } from "@/lib/tenant-db";
 import { inboundSmsConsentEventKey } from "./consent-events";
 import {

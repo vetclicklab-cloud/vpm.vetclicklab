@@ -1,7 +1,7 @@
-import { db } from "@openpims/db/client";
-import type { Database } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import { and, eq, isNull, sql } from "drizzle-orm";
-import { communications, smsSendAttempts } from "@openpims/db";
+import { communications, smsSendAttempts } from "@vetclicklab/db";
 import { withTenant } from "@/lib/tenant-db";
 
 export const STALE_SMS_COMMUNICATION_CLAIM_MS = 15 * 60 * 1000;

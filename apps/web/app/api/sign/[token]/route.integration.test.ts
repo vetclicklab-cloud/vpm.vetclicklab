@@ -10,9 +10,9 @@ import {
 import { and, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
-import * as schema from "@openpims/db";
-import { consentRequests, files, practices } from "@openpims/db";
-import { db } from "@openpims/db/client";
+import * as schema from "@vetclicklab/db";
+import { consentRequests, files, practices } from "@vetclicklab/db";
+import { db } from "@vetclicklab/db/client";
 import { hashConsentToken } from "@/lib/consult/tokens";
 import { withTenant } from "@/lib/tenant-db";
 import { checksumSha256Hex } from "@/lib/file-replication";
@@ -108,8 +108,8 @@ runDatabaseIntegration("consent signing pool-size-one route", () => {
 
   afterAll(async () => {
     delete process.env.TREATMENT_PLAN_CLIENT_DECISIONS_ENABLED;
-    await globalThis.__openpimsDb?.client.end();
-    globalThis.__openpimsDb = undefined;
+    await globalThis.__vetclicklabDb?.client.end();
+    globalThis.__vetclicklabDb = undefined;
   });
 
   it("claims, reserves, writes, and finalizes sequentially with one pooled connection", async () => {
@@ -129,7 +129,7 @@ runDatabaseIntegration("consent signing pool-size-one route", () => {
 
     const { POST } = await import("./route");
     const response = await POST(
-      new Request(`https://openvpm.test/api/sign/${TOKEN}`, {
+      new Request(`https://vetclicklab.test/api/sign/${TOKEN}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -205,7 +205,7 @@ runDatabaseIntegration("consent signing pool-size-one route", () => {
     ).toContain("Signed consent evidence is terminal");
 
     const replay = await POST(
-      new Request(`https://openvpm.test/api/sign/${TOKEN}`, {
+      new Request(`https://vetclicklab.test/api/sign/${TOKEN}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ resume: true }),
@@ -278,7 +278,7 @@ runDatabaseIntegration("consent signing pool-size-one route", () => {
 
     const { POST } = await import("./route");
     const response = await POST(
-      new Request(`https://openvpm.test/api/sign/${LEGACY_TOKEN}`, {
+      new Request(`https://vetclicklab.test/api/sign/${LEGACY_TOKEN}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -376,7 +376,7 @@ runDatabaseIntegration("consent signing pool-size-one route", () => {
 
     const { POST } = await import("./route");
     const response = await POST(
-      new Request(`https://openvpm.test/api/sign/${PARENT_V2_TOKEN}`, {
+      new Request(`https://vetclicklab.test/api/sign/${PARENT_V2_TOKEN}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ resume: true }),
@@ -449,7 +449,7 @@ runDatabaseIntegration("consent signing pool-size-one route", () => {
 
     const { POST } = await import("./route");
     const response = await POST(
-      new Request(`https://openvpm.test/api/sign/${MISMATCH_TOKEN}`, {
+      new Request(`https://vetclicklab.test/api/sign/${MISMATCH_TOKEN}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ resume: true }),
@@ -500,7 +500,7 @@ runDatabaseIntegration("consent signing pool-size-one route", () => {
 
     const { POST } = await import("./route");
     const signing = POST(
-      new Request(`https://openvpm.test/api/sign/${LEASE_TOKEN}`, {
+      new Request(`https://vetclicklab.test/api/sign/${LEASE_TOKEN}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

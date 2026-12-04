@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { NextResponse } from "next/server";
-import { db } from "@openpims/db/client";
+import { db } from "@vetclicklab/db/client";
 import { authenticateApiKey, hasScope } from "@/lib/api-auth";
 import { withTenant } from "@/lib/tenant-db";
 import {

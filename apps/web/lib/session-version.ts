@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { users } from "@openpims/db";
+import { users } from "@vetclicklab/db";
 
 /**
  * The users.session_version column default. Sessions issued before the

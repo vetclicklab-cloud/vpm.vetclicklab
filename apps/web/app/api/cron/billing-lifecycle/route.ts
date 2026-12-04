@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { and, eq, gte, isNotNull, isNull, lte, sql } from "drizzle-orm";
-import { db, type Database } from "@openpims/db/client";
-import { practices } from "@openpims/db";
+import { db, type Database } from "@vetclicklab/db/client";
+import { practices } from "@vetclicklab/db";
 import {
   billingEnforced,
   CLOUD_LOCATION_UNIT_PRICE_MONTHLY_USD,

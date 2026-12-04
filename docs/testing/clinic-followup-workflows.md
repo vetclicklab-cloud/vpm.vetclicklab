@@ -1,6 +1,6 @@
 # Charge catalog and prescription stock follow-up
 
-The September 14 release fixed decimal prescription storage but did not establish end-to-end coverage for large charge catalogs or low-stock inventory-linked forms.
+An earlier release fixed decimal prescription storage but did not establish end-to-end coverage for large charge catalogs or low-stock inventory-linked forms.
 
 ## Changes
 
@@ -12,12 +12,12 @@ This does not establish a customer's physical stock or convert bottles into mL. 
 
 ## Local acceptance
 
-Seed a disposable localhost database named `openvpm_jayne_*`; use matching DATABASE_URL for the app and JAYNE_GAPS_E2E_DATABASE_URL for the test runner. The suite rejects remote databases. Start the app with the local database and NEXTAUTH_URL/NEXT_PUBLIC_APP_URL matching the local server.
+Seed a disposable localhost database named `vetclicklab_e2e_*`; use matching DATABASE_URL for the app and CLINIC_GAPS_E2E_DATABASE_URL for the test runner. The suite rejects remote databases. Start the app with the local database and NEXTAUTH_URL/NEXT_PUBLIC_APP_URL matching the local server.
 
 ```sh
-JAYNE_GAPS_E2E=1 DATABASE_URL=postgresql://postgres@127.0.0.1:55439/openvpm_jayne_followup \
-JAYNE_GAPS_E2E_DATABASE_URL=postgresql://postgres@127.0.0.1:55439/openvpm_jayne_followup \
-PLAYWRIGHT_BASE_URL=http://localhost:3509 pnpm exec playwright test --config playwright.jayne-followup.config.ts
+CLINIC_GAPS_E2E=1 DATABASE_URL=postgresql://postgres@127.0.0.1:55439/vetclicklab_e2e_followup \
+CLINIC_GAPS_E2E_DATABASE_URL=postgresql://postgres@127.0.0.1:55439/vetclicklab_e2e_followup \
+PLAYWRIGHT_BASE_URL=http://localhost:3509 pnpm exec playwright test --config playwright.clinic-followup.config.ts
 ```
 
 The suite uses desktop Chromium and iPhone WebKit. It tests browsing beyond 100, searching product 826, no matches, retained selection, persisted fractional charges, low/zero stock, fractional adjustment and dispensing, untracked opening balances, stale responses, keyboard selection, and network failure/retry. Data assertions follow actual UI writes. Synthetic setup alone uses SQL.
@@ -34,4 +34,4 @@ No new migration is required; migration 0105 already provides decimal stock stor
 - Hosted preview `a protected Vercel preview`: all six authenticated workflow cases passed against a newly provisioned synthetic staging clinic. API reads confirmed invoice quantity 1.5, subtotal 2.99, tax 0.24, total 3.23, and exact stock balances after 1.5 and 0.125 prescriptions.
 - Production verification is not implied by the staging result; record it separately after release.
 
-`playwright.jayne-hosted.config.ts` runs `e2e/jayne-hosted-followup.spec.ts` against an explicitly supplied synthetic fixture (JAYNE_HOSTED_E2E=1, JAYNE_HOSTED_FIXTURE, PLAYWRIGHT_BASE_URL). Credentials belong in a private temporary fixture, never in source control. The test verifies random synthetic patient identity before writes. Provision distinct tracked and untracked products per browser project, with 1 and 0 opening units respectively, plus 826 catalog entries. JAYNE_PREVIEW_ACCESS_URL can supply temporary deployment-protection access for a preview.
+`playwright.clinic-followup-hosted.config.ts` runs `e2e/clinic-followup-hosted.spec.ts` against an explicitly supplied synthetic fixture (CLINIC_HOSTED_E2E=1, CLINIC_HOSTED_FIXTURE, PLAYWRIGHT_BASE_URL). Credentials belong in a private temporary fixture, never in source control. The test verifies random synthetic patient identity before writes. Provision distinct tracked and untracked products per browser project, with 1 and 0 opening units respectively, plus 826 catalog entries. CLINIC_PREVIEW_ACCESS_URL can supply temporary deployment-protection access for a preview.

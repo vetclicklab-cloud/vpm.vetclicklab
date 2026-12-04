@@ -1,9 +1,9 @@
 /**
  * Render every lifecycle template to ./.preview/*.html with sample props so the
- * design can be eyeballed in a browser. Run: `pnpm --filter @openpims/email preview`.
+ * design can be eyeballed in a browser. Run: `pnpm --filter @vetclicklab/email preview`.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
-import { openvpmBrand } from "./src/brand";
+import { vetclicklabBrand } from "./src/brand";
 import {
   renderWelcomeEmail,
   renderSetupRecoveryEmail,
@@ -19,7 +19,7 @@ import {
   type RenderedEmail,
 } from "./src/render";
 
-const brand = openvpmBrand();
+const brand = vetclicklabBrand();
 const practiceName = "Cedar Animal Hospital";
 const billingUrl = `${brand.appUrl}/settings?tab=billing`;
 const outDir = "./.preview";

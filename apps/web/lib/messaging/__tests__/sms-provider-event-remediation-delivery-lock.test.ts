@@ -7,7 +7,7 @@ const fake = vi.hoisted(() => ({
   }),
 }));
 
-vi.mock("@openpims/db/client", () => ({ db: {} }));
+vi.mock("@vetclicklab/db/client", () => ({ db: {} }));
 vi.mock("../sms-delivery-ledger", () => ({
   lockSmsDeliveryIdentity: fake.lockDelivery,
   recordSmsDeliveryCallbackInTransaction: vi.fn(),

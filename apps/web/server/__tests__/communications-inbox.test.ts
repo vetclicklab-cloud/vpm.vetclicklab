@@ -12,7 +12,7 @@ vi.mock("@/lib/audit", () => ({
 const { communicationsRouter } = await import("../routers/communications");
 const { LIST_OFFSET_MAX } = await import("../routers/pagination");
 const { clients, communications, practices, users } = await import(
-  "@openpims/db"
+  "@vetclicklab/db"
 );
 
 const PRACTICE_ID = "00000000-0000-0000-0000-0000000000aa";

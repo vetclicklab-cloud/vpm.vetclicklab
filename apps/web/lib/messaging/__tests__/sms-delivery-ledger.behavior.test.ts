@@ -388,7 +388,7 @@ const fake = vi.hoisted(() => {
   return { state, db, reset };
 });
 
-vi.mock("@openpims/db/client", () => ({ db: fake.db }));
+vi.mock("@vetclicklab/db/client", () => ({ db: fake.db }));
 vi.mock("@/lib/tenant-db", () => ({
   withSystem: vi.fn(async (_db: unknown, fn: (tx: unknown) => unknown) =>
     fn(fake.db),

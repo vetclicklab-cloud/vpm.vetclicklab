@@ -1,5 +1,5 @@
 {
-  "name": "@openpims/api",
+  "name": "@vetclicklab/api",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@openpims/config": "workspace:*",
+    "@vetclicklab/config": "workspace:*",
     "typescript": "^5.5.0"
   }
 }

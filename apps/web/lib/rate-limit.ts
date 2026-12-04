@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { and, eq, gt, inArray, like, lt, sql } from "drizzle-orm";
-import { db } from "@openpims/db/client";
-import { rateLimitBuckets } from "@openpims/db";
+import { db } from "@vetclicklab/db/client";
+import { rateLimitBuckets } from "@vetclicklab/db";
 import { withSystem } from "@/lib/tenant-db";
 
 export const RATE_LIMIT_KEY_MAX_LENGTH = 255;

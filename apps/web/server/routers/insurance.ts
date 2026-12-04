@@ -9,8 +9,8 @@ import {
   patients,
   invoices,
   practices,
-} from "@openpims/db";
-import type { Database } from "@openpims/db/client";
+} from "@vetclicklab/db";
+import type { Database } from "@vetclicklab/db/client";
 import {
   clinicalDateInput,
   clinicalTextInput,

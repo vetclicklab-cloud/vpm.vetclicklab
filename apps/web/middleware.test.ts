@@ -28,7 +28,7 @@ const { contentSecurityPolicy, securityHeaders } =
   };
 
 function request(path: string) {
-  return new Request(`https://openvpm.test${path}`) as never;
+  return new Request(`https://vetclicklab.test${path}`) as never;
 }
 
 function expectSecurityHeaders(response: Response) {
@@ -88,7 +88,7 @@ describe("middleware security headers", () => {
     expect(mocks.getToken).toHaveBeenCalledTimes(1);
     expect(preferenceResponse.headers.get("location")).toBeNull();
     expect(lookalikeResponse.headers.get("location")).toBe(
-      "https://openvpm.test/login?next=%2Femail-preferences-old",
+      "https://vetclicklab.test/login?next=%2Femail-preferences-old",
     );
     expectSecurityHeaders(preferenceResponse);
     expectSecurityHeaders(lookalikeResponse);
@@ -103,7 +103,7 @@ describe("middleware security headers", () => {
     expect(mocks.getToken).toHaveBeenCalledTimes(1);
     expect(fitResponse.headers.get("location")).toBeNull();
     expect(lookalikeResponse.headers.get("location")).toBe(
-      "https://openvpm.test/login?next=%2Fclinic-fitness",
+      "https://vetclicklab.test/login?next=%2Fclinic-fitness",
     );
     expectSecurityHeaders(fitResponse);
     expectSecurityHeaders(lookalikeResponse);
@@ -126,7 +126,7 @@ describe("middleware security headers", () => {
     expect(mocks.getToken).toHaveBeenCalledTimes(1);
     expect(bookingResponse.headers.get("location")).toBeNull();
     expect(lookalikeResponse.headers.get("location")).toBe(
-      "https://openvpm.test/login?next=%2Fbookish",
+      "https://vetclicklab.test/login?next=%2Fbookish",
     );
     expectSecurityHeaders(bookingResponse);
     expectSecurityHeaders(lookalikeResponse);
@@ -143,7 +143,7 @@ describe("middleware security headers", () => {
     expect(mocks.getToken).toHaveBeenCalledTimes(1);
     expect(programResponse.headers.get("location")).toBeNull();
     expect(lookalikeResponse.headers.get("location")).toBe(
-      "https://openvpm.test/login?next=%2Fsms-settings",
+      "https://vetclicklab.test/login?next=%2Fsms-settings",
     );
     expectSecurityHeaders(programResponse);
     expectSecurityHeaders(lookalikeResponse);
@@ -160,7 +160,7 @@ describe("middleware security headers", () => {
     expect(mocks.getToken).toHaveBeenCalledTimes(1);
     expect(capabilityResponse.headers.get("location")).toBeNull();
     expect(protectedResponse.headers.get("location")).toBe(
-      "https://openvpm.test/login?next=%2Ftreatment-plans",
+      "https://vetclicklab.test/login?next=%2Ftreatment-plans",
     );
     expectCapabilitySecurityHeaders(capabilityResponse);
     expectSecurityHeaders(protectedResponse);
@@ -209,7 +209,7 @@ describe("middleware security headers", () => {
       secret: "test-secret",
     });
     expect(response.headers.get("location")).toBe(
-      "https://openvpm.test/login?next=%2Fpatients%3Fstatus%3Dactive",
+      "https://vetclicklab.test/login?next=%2Fpatients%3Fstatus%3Dactive",
     );
     expectSecurityHeaders(response);
   });
@@ -249,7 +249,7 @@ describe("middleware security headers", () => {
     const response = await middleware(request("/"));
 
     expect(mocks.getToken).toHaveBeenCalledTimes(1);
-    expect(response.headers.get("location")).toBe("https://openvpm.test/login");
+    expect(response.headers.get("location")).toBe("https://vetclicklab.test/login");
     expectSecurityHeaders(response);
   });
 

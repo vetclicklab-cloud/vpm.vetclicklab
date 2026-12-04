@@ -76,7 +76,7 @@ vi.mock("resend", () => ({
   Resend: mocks.Resend,
 }));
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: mocks.db,
 }));
 
@@ -102,7 +102,7 @@ const PRACTICE_ID = "00000000-0000-0000-0000-0000000000aa";
 const COMMUNICATION_ID = "00000000-0000-0000-0000-0000000000cc";
 
 function signedRequest(body: string, headers?: Record<string, string>) {
-  return new Request("https://openvpm.test/api/webhooks/resend", {
+  return new Request("https://vetclicklab.test/api/webhooks/resend", {
     method: "POST",
     headers: {
       "svix-id": "msg_123",
@@ -166,7 +166,7 @@ describe("Resend webhook", () => {
 
   it("fails closed when the webhook secret or Svix headers are missing", async () => {
     const response = await POST(
-      new Request("https://openvpm.test/api/webhooks/resend", {
+      new Request("https://vetclicklab.test/api/webhooks/resend", {
         method: "POST",
         body: "{}",
       }),

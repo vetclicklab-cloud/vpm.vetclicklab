@@ -13,7 +13,7 @@ function sanitizeErrorPath(path?: string | null): string | null {
   if (!path) return null;
   let pathname = path;
   try {
-    pathname = new URL(path, "https://openvpm.local").pathname;
+    pathname = new URL(path, "https://vetclicklab.local").pathname;
   } catch {
     pathname = path.split(/[?#]/)[0] ?? "";
   }

@@ -1,7 +1,7 @@
 # Clinic workflow regression and release checks
 
-Baseline: production `app.vetclicklab.com` was verified against `main` commit
-`a6e65362b73779a121d3fa773b2184fc4ae164ea` on September 14, 2026.
+These checks cover clinic workflow gaps found in earlier releases and the
+regression tests that keep them fixed.
 
 ## Reported gaps and fixes
 
@@ -29,7 +29,7 @@ the numeric columns and fix forward; do not convert quantities back to integers.
 ## Automated acceptance
 
 The browser suite requires a disposable localhost database named
-`openvpm_jayne_*`, seeded by `packages/db/seed.ts`. It creates uniquely identified
+`vetclicklab_e2e_*`, seeded by `packages/db/seed.ts`. It creates uniquely identified
 synthetic patients, medication, prescriptions, and appointments. It never uses a
 customer record as its fixture.
 
@@ -38,14 +38,14 @@ Run the application with `DATABASE_URL` pointing to that database,
 `NEXTAUTH_URL`/`NEXT_PUBLIC_APP_URL` matching the local server. Then run:
 
 ```sh
-JAYNE_GAPS_E2E=1 \
-DATABASE_URL=postgresql://postgres@127.0.0.1:55439/openvpm_jayne_gaps \
-JAYNE_GAPS_E2E_DATABASE_URL=postgresql://postgres@127.0.0.1:55439/openvpm_jayne_gaps \
+CLINIC_GAPS_E2E=1 \
+DATABASE_URL=postgresql://postgres@127.0.0.1:55439/vetclicklab_e2e_gaps \
+CLINIC_GAPS_E2E_DATABASE_URL=postgresql://postgres@127.0.0.1:55439/vetclicklab_e2e_gaps \
 PLAYWRIGHT_BASE_URL=http://localhost:3509 \
-pnpm exec playwright test --config playwright.jayne.config.ts
+pnpm exec playwright test --config playwright.clinic-workflow-gaps.config.ts
 ```
 
-The report is written to `outputs/jayne-gaps/playwright-report`.
+The report is written to `outputs/clinic-workflow-gaps/playwright-report`.
 
 ## Deployed acceptance checklist
 

@@ -70,7 +70,7 @@ import {
   RECOVERY_HOLD_BLOCK_MESSAGE,
 } from "@/lib/recovery-hold";
 import { POSTGRES_INTEGER_MAX } from "./storage-bounds";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   invoices,
   invoiceAdjustments,
@@ -89,7 +89,7 @@ import {
   visitWorkItems,
   dispenseChargeQueue,
   auditLog,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import {
   clinicalDateInput,
   clinicalTextInput,

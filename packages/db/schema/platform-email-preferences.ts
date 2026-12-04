@@ -127,7 +127,7 @@ export const platformEmailIdentityAliases = pgTable(
 );
 
 /**
- * Current global recipient-level choice for optional email sent by OpenVPM.
+ * Current global recipient-level choice for optional email sent by VetClickLab.
  *
  * Only keyed hashes are stored. This is deliberately separate from tenant
  * email_suppressions, which governs messages a clinic sends to pet owners.

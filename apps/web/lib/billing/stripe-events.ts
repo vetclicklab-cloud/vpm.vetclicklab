@@ -1,5 +1,5 @@
-import type { Database } from "@openpims/db/client";
-import { stripeEvents } from "@openpims/db";
+import type { Database } from "@vetclicklab/db/client";
+import { stripeEvents } from "@vetclicklab/db";
 import { and, eq, isNull, or } from "drizzle-orm";
 
 export type StripeConversionEvidenceInput = {

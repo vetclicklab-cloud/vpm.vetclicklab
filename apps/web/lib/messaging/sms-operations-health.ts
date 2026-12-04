@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import { withSystem } from "@/lib/tenant-db";
 import { publicTelnyxWebhookUrl } from "@/lib/messaging/public-webhook";
 import {

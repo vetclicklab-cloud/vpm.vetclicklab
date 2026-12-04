@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { db } from "@openpims/db/client";
-import { patients, practices, users } from "@openpims/db";
+import { db } from "@vetclicklab/db/client";
+import { patients, practices, users } from "@vetclicklab/db";
 import { and, eq, isNull } from "drizzle-orm";
 import { withSystem, withTenant } from "@/lib/tenant-db";
 import { nextAuthSecretRejected } from "@/lib/auth-secret";

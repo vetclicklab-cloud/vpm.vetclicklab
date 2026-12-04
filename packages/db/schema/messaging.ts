@@ -230,7 +230,7 @@ export const smsSuppressions = pgTable(
 
 /**
  * Do-not-email list populated by provider bounce/complaint webhooks and future
- * manual suppressions. Checked before client email sends so OpenVPM fails closed
+ * manual suppressions. Checked before client email sends so VetClickLab fails closed
  * instead of repeatedly mailing bad or complained addresses.
  */
 export const emailSuppressions = pgTable(

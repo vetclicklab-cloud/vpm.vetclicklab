@@ -1,5 +1,5 @@
-import type { Database } from "@openpims/db/client";
-import { auditLog } from "@openpims/db";
+import type { Database } from "@vetclicklab/db/client";
+import { auditLog } from "@vetclicklab/db";
 
 /**
  * Audit logging for mutations. The pure helpers (path parsing, secret

@@ -7,7 +7,7 @@ import {
   patients,
   practices,
   recentClinicalItems,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { ambulatoryWorkspaceRolloutEnabled } from "@/server/ambulatory-rollout";
 
 function assertAmbulatoryWorkspaceAvailable(): void {

@@ -1,5 +1,5 @@
 {
-  "extends": "@openpims/config/tsconfig.base.json",
+  "extends": "@vetclicklab/config/tsconfig.base.json",
   "compilerOptions": {
     "outDir": "./dist"
   },

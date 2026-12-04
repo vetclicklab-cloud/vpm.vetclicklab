@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
-import type { Database } from "@openpims/db/client";
+import type { Database } from "@vetclicklab/db/client";
 import {
   clinicPilotEvents,
   clinicPilots,
   type ClinicPilotEvidenceSnapshot,
   type ClinicPilotQualificationChecklist,
   type ClinicPilotReadinessChecklist,
-} from "@openpims/db";
+} from "@vetclicklab/db";
 import { rowsFromExecute } from "@/lib/db/execute-rows";
 import { recoverySetupState } from "@/lib/admin/activation-recovery";
 import { hasHostedFullAccess } from "@/lib/billing/plans";

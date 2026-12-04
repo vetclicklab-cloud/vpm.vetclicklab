@@ -55,7 +55,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("@openpims/db/client", () => ({
+vi.mock("@vetclicklab/db/client", () => ({
   db: mocks.db,
 }));
 
@@ -116,7 +116,7 @@ const PRICE_ID = "price_cloud_location";
 const EVENT_CREATED = Math.floor(Date.parse("2026-08-02T03:04:05.000Z") / 1000);
 
 function stripeRequest() {
-  return new Request("https://openvpm.test/api/webhooks/stripe-subscription", {
+  return new Request("https://vetclicklab.test/api/webhooks/stripe-subscription", {
     method: "POST",
     headers: { "stripe-signature": "sig" },
     body: "{}",
@@ -124,7 +124,7 @@ function stripeRequest() {
 }
 
 function oversizedStripeRequest() {
-  return new Request("https://openvpm.test/api/webhooks/stripe-subscription", {
+  return new Request("https://vetclicklab.test/api/webhooks/stripe-subscription", {
     method: "POST",
     headers: {
       "stripe-signature": "sig",
@@ -135,7 +135,7 @@ function oversizedStripeRequest() {
 }
 
 function streamedOversizedStripeRequest() {
-  return new Request("https://openvpm.test/api/webhooks/stripe-subscription", {
+  return new Request("https://vetclicklab.test/api/webhooks/stripe-subscription", {
     method: "POST",
     headers: { "stripe-signature": "sig" },
     body: "x".repeat(STRIPE_WEBHOOK_BODY_MAX_BYTES + 1),
